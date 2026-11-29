@@ -695,7 +695,7 @@ in
             volumes = [
               "/run/media/dawn/cubus/minecraft-server:/data"
               # "${builtins.toFile "mods.txt" ""}:/extras/mods.txt:ro"
-              "${builtins.toFile "simple-backups.toml" (builtins.readFile ./simple-backups.toml)}:/data/config/simplebackups-server.toml:ro"
+              # "${builtins.toFile "simple-backups.toml" (builtins.readFile ./simple-backups.toml)}:/data/config/simplebackups-server.toml:ro"
             ];
             environment = {
               EULA = "TRUE";
