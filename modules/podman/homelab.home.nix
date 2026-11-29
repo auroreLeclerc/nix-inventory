@@ -164,7 +164,6 @@ in
             image = "lscr.io/linuxserver/jellyfin:latest";
             environment = {
               PORT = 8096;
-              HEALTHCHECK_PATH = "/health";
               DOCKER_MODS = "linuxserver/mods:jellyfin-opencl-intel ghcr.io/intro-skipper/intro-skipper-docker-mod";
             }
             // lsio;
@@ -209,7 +208,6 @@ in
             image = "lscr.io/linuxserver/transmission:latest";
             environment = {
               PORT = 9091;
-              HEALTHCHECK_PATH = "/transmission/web/";
             }
             // lsio;
             volumes = [
@@ -217,7 +215,7 @@ in
               "/run/media/dawn/eox/downloads:/downloads"
               "/run/media/dawn/eox/watchdir:/watch"
             ];
-            extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:9091/transmission/web/ '" ];
+            extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:9091/transmission/web/'" ];
             network = [ "admin" ];
             autoUpdate = "registry";
           };
@@ -225,9 +223,9 @@ in
             image = "lscr.io/linuxserver/sonarr:latest";
             environment = {
               PORT = 8989;
-              HEALTHCHECK_PATH = "/ping";
               SONARR__AUTH__METHOD = "External";
               SONARR__AUTH__APIKEY = osConfig.secrets.values.sonarr;
+              # FILE__SONARR__AUTH__APIKEY = ;
               SONARR__SERVER__ALLOWEDHOSTS = "sonarr, *.${secrets.dns}";
             }
             // lsio;
@@ -236,7 +234,7 @@ in
               "/run/media/dawn/eox/downloads:/downloads"
               "/run/media/dawn/bellum/Multimédia/Séries:/tv"
             ];
-            extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:8989/ping '" ];
+            extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:8989/ping'" ];
             network = [ "admin" ];
             autoUpdate = "registry";
           };
@@ -244,7 +242,6 @@ in
             image = "lscr.io/linuxserver/radarr:latest";
             environment = {
               PORT = 7878;
-              HEALTHCHECK_PATH = "/ping";
               RADARR__AUTH__METHOD = "External";
               RADARR__AUTH__APIKEY = osConfig.secrets.values.radarr;
               RADARR__SERVER__ALLOWEDHOSTS = "radarr, *.${secrets.dns}";
@@ -255,7 +252,7 @@ in
               "/run/media/dawn/eox/downloads:/downloads"
               "/run/media/dawn/bellum/Multimédia/Films:/movies"
             ];
-            extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:7878/ping '" ];
+            extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:7878/ping'" ];
             network = [ "admin" ];
             autoUpdate = "registry";
           };
@@ -274,7 +271,6 @@ in
             image = "lscr.io/linuxserver/prowlarr:latest";
             environment = {
               PORT = 9696;
-              HEALTHCHECK_PATH = "/ping";
               PROWLARR__AUTH__METHOD = "External";
               PROWLARR__AUTH__APIKEY = osConfig.secrets.values.prowlarr;
               PROWLARR__SERVER__ALLOWEDHOSTS = "prowlarr, *.${secrets.dns}";
@@ -293,10 +289,9 @@ in
             environment = {
               inherit (lsio) TZ;
               PORT = 8191;
-              HEALTHCHECK_PATH = "/health";
               LANG = "fr_FR";
             };
-            extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:8191/health '" ];
+            extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:8191/health'" ];
             network = [ "admin" ];
             autoUpdate = "registry";
           };
@@ -318,7 +313,6 @@ in
             image = "lscr.io/linuxserver/jellyfin:latest";
             environment = {
               PORT = 8096;
-              HEALTHCHECK_PATH = "/health";
               DOCKER_MODS = "linuxserver/mods:jellyfin-opencl-intel ghcr.io/intro-skipper/intro-skipper-docker-mod";
             }
             // lsio;
@@ -339,7 +333,6 @@ in
             image = "lscr.io/linuxserver/lidarr:nightly";
             environment = {
               PORT = 8686;
-              HEALTHCHECK_PATH = "/ping";
               LIDARR__AUTH__METHOD = "External";
               LIDARR__AUTH__APIKEY = osConfig.secrets.values.lidarr;
               LIDARR__SERVER__ALLOWEDHOSTS = "lidarr, *.${secrets.dns}";
@@ -350,7 +343,7 @@ in
               "/run/media/dawn/bellum/new_Music:/music"
               "/run/media/dawn/eox/downloads:/downloads"
             ];
-            extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:8686/ping '" ];
+            extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:8686/ping'" ];
             network = [ "admin" ];
             autoUpdate = "registry";
           };
@@ -376,12 +369,11 @@ in
             # userNS = "keep-id:uid=999,gid=999";
             environment = {
               PORT = 80;
-              HEALTHCHECK_PATH = "/alive";
               DOMAIN = "https://vaultwarden.${secrets.dns}/";
               SIGNUPS_ALLOWED = "false";
             };
             volumes = [ "/run/media/dawn/cubus/vaultwarden:/data" ];
-            extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:80/alive '" ];
+            extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:80/alive'" ];
             network = [ "admin" ];
             autoUpdate = "registry";
           };
@@ -411,7 +403,6 @@ in
               DATABASE_URL = "postgresql://postgres:postgres@postgres:5432/resume";
               FLAG_ALLOW_UNSAFE_AI_BASE_URL = false;
               FLAG_DISABLE_IMAGE_PROCESSING = true;
-              HEALTHCHECK_PATH = "/api/health";
             };
             extraPodmanArgs = [
               "--health-cmd node -e 'fetch(\"http://127.0.0.1:3000/api/health\").then((r) => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1));'"
@@ -450,14 +441,20 @@ in
                 "${builtins.toFile "adlists.list" adlists}:/etc/pihole/adlists.list"
               ];
             environment = {
-              PORT = 80;
-              inherit (lsio) TZ;
-              FTLCONF_webserver_api_password = "admin";
-              FTLCONF_dns_upstreams = "1.1.1.1;1.0.0.1"; # 9.9.9.11;149.112.112.11 quad9
-              FTLCONF_dns_rateLimit_count = 0;
-              FTLCONF_dns_rateLimit_interval = 0;
-              FTLCONF_webserver_api_allow_destructive = false;
               FTLCONF_misc_readOnly = true;
+              FTLCONF_webserver_api_allow_destructive = false;
+              FTLCONF_webserver_api_password = "";
+              FTLCONF_webserver_api_allowedHosts = "pi-hole;homer;traefik";
+              # FTLCONF_webserver_api_allowedOrigins = "pi-hole;homer;traefik";
+              FTLCONF_webserver_domain = "pi-hole";
+              FTLCONF_dns_upstreams = "9.9.9.11;149.112.112.11;1.1.1.1;1.0.0.1";
+              # FTLCONF_dns_rateLimit_count = 10000;
+              # FTLCONF_dns_rateLimit_interval = 60;
+              FTLCONF_ntp_sync_active = false;
+              FTLCONF_ntp_ipv4_active = false;
+              FTLCONF_ntp_ipv6_active = false;
+              inherit (lsio) TZ;
+              PORT = 80;
             };
             extraPodmanArgs = [
               "--health-cmd 'dig +norecurse +retry=0 @127.0.0.1 pi.hole' --hostname '${osConfig.networking.hostName}'"
@@ -472,7 +469,6 @@ in
             userNS = "keep-id:uid=999,gid=999";
             environment = {
               PORT = 2342;
-              HEALTHCHECK_PATH = "/api/v1/status";
               PHOTOPRISM_AUTH_MODE = "public";
               PHOTOPRISM_SITE_URL = "https://photoprism.${secrets.dns}";
               PHOTOPRISM_DISABLE_TLS = true;
@@ -580,7 +576,6 @@ in
               PGID = 999;
               inherit (lsio) TZ;
               PORT = 80;
-              HEALTHCHECK_PATH = "/status.php";
             };
             extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:80/status.php '" ];
             volumes = [
@@ -699,10 +694,8 @@ in
             image = "docker.io/itzg/minecraft-server:java21-alpine";
             volumes = [
               "/run/media/dawn/cubus/minecraft-server:/data"
-              "${builtins.toFile "mods.txt" ''
-                https://www.curseforge.com/minecraft/mc-mods/controllable
-                https://www.curseforge.com/minecraft/mc-mods/framework
-              ''}:/extras/mods.txt:ro"
+              "${builtins.toFile "mods.txt" ""}:/extras/mods.txt:ro"
+              "${builtins.toFile "simple-backups.toml" (builtins.readFile ./simple-backups.toml)}:/data/config/simplebackups-server.toml:ro"
             ];
             environment = {
               EULA = "TRUE";
@@ -714,9 +707,9 @@ in
               CF_FILENAME_MATCHER = "1.3.0";
               # CURSEFORGE_FILES = "@/extras/mods.txt";
               RCON_CMDS_STARTUP = "gamerule keepInventory true";
-              MEMORY = "10G";
+              MEMORY = "20G";
               USE_AIKAR_FLAGS = true;
-              OPS = "Horror,Mogasdoor";
+              OPS = "Horror,Mogasdoor,Swannito";
               LOG_LEVEL = "warn";
             };
             extraPodmanArgs = [

@@ -98,6 +98,7 @@ in
                         traefik = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/traefik-proxy.svg";
                         llmfit = "https://raw.githubusercontent.com/AlexsJones/llmfit/refs/heads/main/assets/icon.svg";
                         jellyfin-friends = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jellyfin.svg";
+                        llama-cpp = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/llama-cpp.svg";
                         traefik-friends = exceptions.traefik;
                       };
                     in

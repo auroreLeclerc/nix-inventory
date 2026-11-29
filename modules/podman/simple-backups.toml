@@ -1,0 +1,7 @@
+enabled = true
+backupsToKeep = 3
+timer = 1440
+backupFormat = "ZSTD"
+maxDiskSize = "150 GB"
+[mod_compat]
+  mc2discord = false
