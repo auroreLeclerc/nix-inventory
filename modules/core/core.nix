@@ -22,7 +22,7 @@ in
   config = {
     time.timeZone = "Europe/Paris";
     nix = {
-      package = pkgs.lixPackageSets.latest.lix;
+      package = pkgs.lixPackageSets.stable.lix;
       settings = {
         auto-optimise-store = true;
         experimental-features = [
