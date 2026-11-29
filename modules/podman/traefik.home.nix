@@ -18,6 +18,7 @@ in
           dashboard = true;
           insecure = true;
         };
+        ping = { };
         entrypoints = {
           web = {
             address = ":80";
@@ -179,6 +180,7 @@ in
           PORT = 8080;
           DUCKDNS_TOKEN = secrets.duck;
         };
+        extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:8080/ping'" ];
         ip4 = "172.18.0.254";
         network = [ "admin" ];
         autoUpdate = "registry";
@@ -194,6 +196,7 @@ in
           PORT = 8080;
           DUCKDNS_TOKEN = secrets.duck;
         };
+        extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:8080/ping'" ];
         ip4 = "172.19.0.254";
         network = [ "friends" ];
         autoUpdate = "registry";
