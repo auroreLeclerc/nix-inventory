@@ -22,6 +22,7 @@
         davidanson.vscode-markdownlint
         leonardssh.vscord
         golang.go
+        tamasfe.even-better-toml
       ];
       userSettings = {
         "window.autoDetectColorScheme" = true;

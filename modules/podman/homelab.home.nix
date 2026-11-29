@@ -707,7 +707,7 @@ in
               CF_FILENAME_MATCHER = "1.3.0";
               # CURSEFORGE_FILES = "@/extras/mods.txt";
               RCON_CMDS_STARTUP = "gamerule keepInventory true";
-              MEMORY = "20G";
+              MEMORY = "14G";
               USE_AIKAR_FLAGS = true;
               OPS = "Horror,Mogasdoor,Swannito";
               LOG_LEVEL = "warn";
