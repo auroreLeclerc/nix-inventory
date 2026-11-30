@@ -1,6 +1,0 @@
-enabled = true
-backupsToKeep = 3
-timer = 360
-maxDiskSize = "150 GB"
-[mod_compat]
-mc2discord = false

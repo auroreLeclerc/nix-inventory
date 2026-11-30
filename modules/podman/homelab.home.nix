@@ -444,12 +444,10 @@ in
               FTLCONF_misc_readOnly = true;
               FTLCONF_webserver_api_allow_destructive = false;
               FTLCONF_webserver_api_password = "";
-              FTLCONF_webserver_api_allowedHosts = "pi-hole;homer;traefik";
+              FTLCONF_webserver_api_allowedHosts = "pi-hole;homer;traefik"; # unknown in spite of https://github.com/pi-hole/FTL/security/advisories/GHSA-322h-f873-hp54
               # FTLCONF_webserver_api_allowedOrigins = "pi-hole;homer;traefik";
               FTLCONF_webserver_domain = "pi-hole";
               FTLCONF_dns_upstreams = "9.9.9.11;149.112.112.11;1.1.1.1;1.0.0.1";
-              # FTLCONF_dns_rateLimit_count = 10000;
-              # FTLCONF_dns_rateLimit_interval = 60;
               FTLCONF_ntp_sync_active = false;
               FTLCONF_ntp_ipv4_active = false;
               FTLCONF_ntp_ipv6_active = false;
@@ -695,7 +693,6 @@ in
             volumes = [
               "/run/media/dawn/cubus/minecraft-server:/data"
               # "${builtins.toFile "mods.txt" ""}:/extras/mods.txt:ro"
-              # "${builtins.toFile "simple-backups.toml" (builtins.readFile ./simple-backups.toml)}:/data/config/simplebackups-server.toml:ro"
             ];
             environment = {
               EULA = "TRUE";
@@ -707,7 +704,7 @@ in
               CF_FILENAME_MATCHER = "1.3.0";
               # CURSEFORGE_FILES = "@/extras/mods.txt";
               RCON_CMDS_STARTUP = "gamerule keepInventory true";
-              MEMORY = "14G";
+              MEMORY = "12G";
               USE_AIKAR_FLAGS = true;
               OPS = "Horror,Mogasdoor,Swannito";
               LOG_LEVEL = "warn";
