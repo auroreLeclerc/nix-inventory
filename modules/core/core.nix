@@ -69,7 +69,6 @@ in
         file
         ffmpeg
         libwebp
-        exfatprogs
       ])
       ++ [ motd ]
       ++ lib.optionals (isLinux || isLive) (
@@ -77,6 +76,7 @@ in
         [
           pciutils
           parted
+          exfatprogs
         ]
       )
       ++ lib.optionals (isLinux && config.networking.hostName != "bellum") [ bellum-sync ];
