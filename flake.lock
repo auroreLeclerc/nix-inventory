@@ -71,11 +71,11 @@
     "eglantine-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1795957217,
-        "narHash": "sha256-DcQZ9tyfIw0Xkp/p6arHpoT1lkCrILmlP0aWpghopng=",
+        "lastModified": 1795970885,
+        "narHash": "sha256-5YfcTwnXkW2mSZ26HkrMXIMB4teUjdkRUYlhem9iLMU=",
         "owner": "Djihads80",
         "repo": "Eglantine",
-        "rev": "2e3b8b94185e720e4ec994da36361c65024fa989",
+        "rev": "7c288d1f37f712e20318c92846d9c45fdd5a944d",
         "type": "github"
       },
       "original": {
@@ -92,11 +92,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795325060,
-        "narHash": "sha256-XYoMPsqRFZ6jOaYI1KAAu8fzqif4tkCX8mhEKrViDXQ=",
+        "lastModified": 1796054176,
+        "narHash": "sha256-x/SIRUpSU0EhjeubHPUexVVUCHiPXn2sgLF+W106x8M=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "6480d7d8533b88c78cc6dcda395ab89cd546e450",
+        "rev": "8427ce843886296bcba163ed3c6ed4368a676362",
         "type": "github"
       },
       "original": {
@@ -114,11 +114,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795879356,
-        "narHash": "sha256-3/5wIhAFoezOJL6gWHLlz+N4KEJxc4JlMnhjqwtTXm8=",
+        "lastModified": 1796400907,
+        "narHash": "sha256-0mAKSAwsyK1m7c4ommR8h+YGflwYkAydcWBlK+n1iU4=",
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "0675c52b1fb3b358c5d4c835f8d879f1428f4c71",
+        "rev": "ca5ef2b0691b9380448b700b2a75ae153ac729c2",
         "type": "github"
       },
       "original": {
@@ -130,11 +130,11 @@
     "lichii-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1795964743,
-        "narHash": "sha256-yBOmusIQCSQWj+7ePQSqAmwhiihT3T4/zm/WZzRrPFc=",
+        "lastModified": 1796392911,
+        "narHash": "sha256-VoLrsPQp0jOIi2QJzyccvQ2Qk+D7YvIsucZFZTnvgCM=",
         "owner": "zortos293",
         "repo": "Lichii",
-        "rev": "b265c4d811c0f64d173fe94b357e57e928ebb4d7",
+        "rev": "a679c03b38adf58d0537061472533f0ad4ba16c2",
         "type": "github"
       },
       "original": {
@@ -225,11 +225,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795952626,
-        "narHash": "sha256-OWdmQ/qRxmV4mm77AD/uJapJo11rqtjVoB0IZKKG21U=",
+        "lastModified": 1796022594,
+        "narHash": "sha256-Qe8pt4CGwko+PM9q69RPUXo2SzxUH7IRA0hUMj6rzn4=",
         "owner": "nix-community",
         "repo": "nix-index-database",
-        "rev": "c0407c1190fdae51c48d00ee363f04966700007d",
+        "rev": "dc814325a5da6712f1eaa5f99cfa5f9ce4aa3cb5",
         "type": "github"
       },
       "original": {
@@ -243,11 +243,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1795958226,
-        "narHash": "sha256-cwreYPsXjb0jPbE1BJAugOc+xXi4UfH6U3WLJJ3NBdU=",
+        "lastModified": 1796139414,
+        "narHash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "ea392e95934155edf72f1caece1d6ba4d05cbcbb",
+        "rev": "274a526859231d19c0de183ffb3b97857461b6c8",
         "type": "github"
       },
       "original": {
@@ -285,11 +285,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1795745122,
-        "narHash": "sha256-Gja9/QSid9d+cZFxkfouWo1V75Sm04sSFXQ9ZpwERXs=",
+        "lastModified": 1796214477,
+        "narHash": "sha256-3bA0YD6HvigPzB3zsjIM2Q7KxflxFDV/+CqQG3n7F08=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "2ced669bc364aaadc953d5891c0d3edb6f521a00",
+        "rev": "02c2b5b48355961ddce5bb2b7d5dd1a56449ed65",
         "type": "github"
       },
       "original": {
@@ -381,10 +381,10 @@
     "ryubing-canary-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1795889674,
-        "narHash": "sha256-RqiLStLIMOvQKH8Qn6XUcC+14Hq8rr78LiCxnfa+Ti0=",
+        "lastModified": 1796118961,
+        "narHash": "sha256-rL6lZYdwVdaU00gK1kUmPsciIexeIXdkjtTDkj0twGM=",
         "ref": "refs/heads/master",
-        "rev": "008442c91b52fcdbc03c0ce080c9cd82153021a3",
+        "rev": "6639e2de53d2fbd4666ce26fb086723a34d2f702",
         "shallow": true,
         "type": "git",
         "url": "https://git.ryujinx.app/projects/Ryubing.git"
@@ -401,11 +401,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1795471345,
-        "narHash": "sha256-2p8/wnENYHU2Z79Ir/rpq+V1sMI9mSD6xGAlvlbVBUY=",
+        "lastModified": 1796303628,
+        "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
         "owner": "Mic92",
         "repo": "sops-nix",
-        "rev": "d5abe5e53200ad48254e8e6bd95e6cef94e66577",
+        "rev": "d797e27c9d03344ffafabb8552549441517b04df",
         "type": "github"
       },
       "original": {
@@ -416,11 +416,11 @@
     },
     "unstable": {
       "locked": {
-        "lastModified": 1795761588,
-        "narHash": "sha256-lyvlcjA/bJySrgwKiEoIYFNkDJM6aOck6/9gGRm9He4=",
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "github"
       },
       "original": {

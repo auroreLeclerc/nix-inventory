@@ -1,10 +1,9 @@
 {
-  lib,
   myLibs,
   ...
 }:
 {
-  sops = lib.mkIf lib.inPureEvalMode {
+  sops = {
     defaultSopsFormat = "yaml";
     age.keyFile = myLibs.const.AGE_KEY_FILE;
     defaultSopsFile = ./secrets/secrets.yml;
