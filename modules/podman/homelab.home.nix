@@ -224,8 +224,7 @@ in
             environment = {
               PORT = 8989;
               SONARR__AUTH__METHOD = "External";
-              SONARR__AUTH__APIKEY = osConfig.secrets.values.sonarr;
-              # FILE__SONARR__AUTH__APIKEY = ;
+              FILE__SONARR__AUTH__APIKEY = osConfig.sops.secrets.sonarr.path;
               SONARR__SERVER__ALLOWEDHOSTS = "sonarr, *.${secrets.dns}";
             }
             // lsio;
@@ -243,7 +242,7 @@ in
             environment = {
               PORT = 7878;
               RADARR__AUTH__METHOD = "External";
-              RADARR__AUTH__APIKEY = osConfig.secrets.values.radarr;
+              FILE__RADARR__AUTH__APIKEY = osConfig.sops.secrets.radarr.path;
               RADARR__SERVER__ALLOWEDHOSTS = "radarr, *.${secrets.dns}";
             }
             // lsio;
@@ -272,7 +271,7 @@ in
             environment = {
               PORT = 9696;
               PROWLARR__AUTH__METHOD = "External";
-              PROWLARR__AUTH__APIKEY = osConfig.secrets.values.prowlarr;
+              FILE__PROWLARR__AUTH__APIKEY = osConfig.sops.secrets.prowlarr.path;
               PROWLARR__SERVER__ALLOWEDHOSTS = "prowlarr, *.${secrets.dns}";
             }
             // lsio;
@@ -334,7 +333,7 @@ in
             environment = {
               PORT = 8686;
               LIDARR__AUTH__METHOD = "External";
-              LIDARR__AUTH__APIKEY = osConfig.secrets.values.lidarr;
+              FILE__LIDARR__AUTH__APIKEY = osConfig.sops.secrets.lidarr.path;
               LIDARR__SERVER__ALLOWEDHOSTS = "lidarr, *.${secrets.dns}";
             }
             // lsio;

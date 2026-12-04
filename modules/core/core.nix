@@ -4,6 +4,7 @@
   lib,
   config,
   isLinux,
+  isLive,
   ...
 }:
 let
@@ -68,22 +69,17 @@ in
         file
         ffmpeg
         libwebp
+        exfatprogs
       ])
       ++ [ motd ]
-      ++ lib.optionals isLinux (
+      ++ lib.optionals (isLinux || isLive) (
         with pkgs;
         [
           pciutils
           parted
         ]
       )
-      ++ lib.optionals (
-        !builtins.elem config.networking.hostName [
-          "bellum"
-          "work"
-          "nixos"
-        ]
-      ) [ bellum-sync ];
+      ++ lib.optionals (isLinux && config.networking.hostName != "bellum") [ bellum-sync ];
     programs.zsh.enable = true;
   }
   // lib.optionalAttrs isLinux {

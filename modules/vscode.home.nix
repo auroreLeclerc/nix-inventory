@@ -1,4 +1,10 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  lib,
+  isDarwin,
+  config,
+  ...
+}:
 {
   programs.vscodium = {
     enable = true;
@@ -20,7 +26,7 @@
         jgclark.vscode-todo-highlight
         timonwong.shellcheck
         davidanson.vscode-markdownlint
-        leonardssh.vscord
+        (lib.mkIf config.programs.vesktop.enable leonardssh.vscord)
         golang.go
         tamasfe.even-better-toml
       ];
@@ -33,15 +39,21 @@
         "nix.enableLanguageServer" = true;
         "nix.serverPath" = "nixd";
         "nix.serverSettings" = {
-          nixd = {
-            formatting.command = [ "nixfmt" ];
-            nixpkgs.expr = "(builtins.getFlake (builtins.toString ./.)).inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}";
-            options = {
-              nixos.expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.exelo.options";
-              nix-darwin.expr = "(builtins.getFlake (builtins.toString ./.)).darwinConfigurations.work.options";
-              home-manager.expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.exelo.options.home-manager.users.type.getSubOptions []";
+          nixd =
+            let
+              flake = "(builtins.getFlake \"github:auroreLeclerc/nix-inventory\")";
+            in
+            {
+              formatting.command = [ "nixfmt" ];
+              nixpkgs.expr = "${flake}.inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}";
+              options = {
+                nixos.expr = "${flake}.nixosConfigurations.exelo.options";
+                nix-darwin.expr = "${flake}.darwinConfigurations.work.options";
+                home-manager.expr = "${flake}.${
+                  if isDarwin then "darwinConfigurations.work" else "nixosConfigurations.exelo"
+                }.options.home-manager.users.type.getSubOptions []";
+              };
             };
-          };
         };
         "redhat.telemetry.enabled" = false;
         # "sonarlint.pathToNodeExecutable" = "${pkgs.nodejs}/bin/node";
@@ -51,13 +63,13 @@
         "git.enableSmartCommit" = true;
         "git.confirmSync" = false;
         "[css]" = {
-          editor.defaultFormatter = "stylelint.vscode-stylelint";
+          "editor.defaultFormatter" = "stylelint.vscode-stylelint";
         };
         "[json]" = {
-          editor.defaultFormatter = "esbenp.prettier-vscode";
+          "editor.defaultFormatter" = "esbenp.prettier-vscode";
         };
         "[jsonc]" = {
-          editor.defaultFormatter = "esbenp.prettier-vscode";
+          "editor.defaultFormatter" = "esbenp.prettier-vscode";
         };
         "json.schemaDownload.trustedDomains" = {
           "https://developer.microsoft.com/json-schemas/" = true;
