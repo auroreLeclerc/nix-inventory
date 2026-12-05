@@ -18,10 +18,12 @@
             quadlets = map (name: "podman-" + name + ".service") containersNames;
             quadlets-start = pkgs.writeShellScriptBin "quadlets-start" "systemctl --user start ${toString quadlets}";
             quadlets-stop = pkgs.writeShellScriptBin "quadlets-stop" "systemctl --user stop ${toString quadlets}";
+            quadlets-restart = pkgs.writeShellScriptBin "quadlets-restart" "systemctl --user restart ${toString quadlets}";
           in
           [
             quadlets-start
             quadlets-stop
+            quadlets-restart
           ]
           ++ lib.optionals osConfig.services.desktopManager.plasma6.enable (
             with pkgs;
