@@ -224,11 +224,12 @@ in
             environment = {
               PORT = 8989;
               SONARR__AUTH__METHOD = "External";
-              FILE__SONARR__AUTH__APIKEY = osConfig.sops.secrets.sonarr.path;
+              FILE__SONARR__AUTH__APIKEY = "/secret.txt:ro";
               SONARR__SERVER__ALLOWEDHOSTS = "sonarr, *.${secrets.dns}";
             }
             // lsio;
             volumes = [
+              "${osConfig.sops.secrets.sonarr.path}:/secret.txt"
               "/run/media/dawn/cubus/sonarr:/config"
               "/run/media/dawn/eox/downloads:/downloads"
               "/run/media/dawn/bellum/Multimédia/Séries:/tv"
@@ -242,11 +243,12 @@ in
             environment = {
               PORT = 7878;
               RADARR__AUTH__METHOD = "External";
-              FILE__RADARR__AUTH__APIKEY = osConfig.sops.secrets.radarr.path;
+              FILE__RADARR__AUTH__APIKEY = "/secret.txt:ro";
               RADARR__SERVER__ALLOWEDHOSTS = "radarr, *.${secrets.dns}";
             }
             // lsio;
             volumes = [
+              "${osConfig.sops.secrets.radarr.path}:/secret.txt"
               "/run/media/dawn/cubus/radarr:/config"
               "/run/media/dawn/eox/downloads:/downloads"
               "/run/media/dawn/bellum/Multimédia/Films:/movies"
@@ -271,15 +273,18 @@ in
             environment = {
               PORT = 9696;
               PROWLARR__AUTH__METHOD = "External";
-              FILE__PROWLARR__AUTH__APIKEY = osConfig.sops.secrets.prowlarr.path;
+              FILE__PROWLARR__AUTH__APIKEY = "/secret.txt:ro";
               PROWLARR__SERVER__ALLOWEDHOSTS = "prowlarr, *.${secrets.dns}";
             }
             // lsio;
+            volumes = [
+              "${osConfig.sops.secrets.prowlarr.path}:/secret.txt"
+              "/run/media/dawn/cubus/prowlarr:/config"
+            ];
             extraPodmanArgs = [
               "--dns ${config.services.podman.containers.pi-hole.ip4}"
               "--health-cmd 'curl -f http://127.0.0.1:9696/ping '"
             ];
-            volumes = [ "/run/media/dawn/cubus/prowlarr:/config" ];
             network = [ "admin" ];
             autoUpdate = "registry";
           };
@@ -333,11 +338,12 @@ in
             environment = {
               PORT = 8686;
               LIDARR__AUTH__METHOD = "External";
-              FILE__LIDARR__AUTH__APIKEY = osConfig.sops.secrets.lidarr.path;
+              FILE__LIDARR__AUTH__APIKEY = "/secret.txt:ro";
               LIDARR__SERVER__ALLOWEDHOSTS = "lidarr, *.${secrets.dns}";
             }
             // lsio;
             volumes = [
+              "${osConfig.sops.secrets.lidarr.path}:/secret.txt"
               "/run/media/dawn/cubus/lidarr:/config"
               "/run/media/dawn/bellum/new_Music:/music"
               "/run/media/dawn/eox/downloads:/downloads"
