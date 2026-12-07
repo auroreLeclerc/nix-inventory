@@ -650,10 +650,12 @@ in
             #    "${repo}/Mainline_Support/Inkling-2-Mini-UD-Q4_K_XL.gguf_file:/mnt/models/Inkling-2-Mini-UD-Q8_K_XL.gguf"
             #    "${repo}/mmproj-F16.gguf:/mnt/models/mmproj-F16.gguf"
             #  ];
+            volumes = [ "${osConfig.sops.secrets.sonarr.path}:/secret.txt" ];
             environment = {
               # LLAMA_ARG_MODEL = "/models/Inkling-2-Mini-UD-Q4_K_XL.gguf";
               LLAMA_ARG_HF_REPO = "unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL";
               # LLAMA_ARG_MMPROJ = "mmproj-F16";
+              LLAMA_ARG_API_KEY_FILE = "/secret.txt:ro";
               LLAMA_ARG_MMPROJ_OFFLOAD = false;
               LLAMA_ARG_N_GPU_LAYERS = "all";
               LLAMA_ARG_CPU_MOE = true;
