@@ -658,7 +658,11 @@ in
               # LLAMA_ARG_API_KEY_FILE = "/secret.txt:ro";
               LLAMA_API_KEY = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
               LLAMA_ARG_CPU_MOE = true;
-              LLAMA_ARG_CTX_SIZE = "16384";
+              LLAMA_ARG_FIT = "off";
+              LLAMA_ARG_N_GPU_LAYERS = "all";
+              LLAMA_ARG_CTX_SIZE = "65536";
+              LLAMA_ARG_FLASH_ATTN = "on";
+              LLAMA_ARG_N_PARALLEL = "1";
               PORT = 9931;
             };
             extraPodmanArgs = [
