@@ -658,7 +658,7 @@ in
               # LLAMA_ARG_API_KEY_FILE = "/secret.txt:ro";
               LLAMA_API_KEY = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
               LLAMA_ARG_CPU_MOE = "1";
-              LLAMA_ARG_N_GPU_LAYERS = "all";
+              # LLAMA_ARG_N_GPU_LAYERS = "all";
               LLAMA_ARG_KV_OFFLOAD = "1";
               LLAMA_ARG_FIT = "on";
               LLAMA_ARG_FIT_TARGET = "1536";
