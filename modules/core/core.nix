@@ -30,6 +30,10 @@ in
           "nix-command"
           "flakes"
         ];
+        system-features = [
+          "nixos-test"
+          "apple-virt"
+        ];
       };
       nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
     };

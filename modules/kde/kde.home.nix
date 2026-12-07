@@ -1,8 +1,8 @@
 {
   pkgs,
   osConfig,
-  inputs,
   myLibs,
+  lib,
   ...
 }:
 let
@@ -51,11 +51,20 @@ in
   programs = {
     konsole = {
       enable = false;
-      customColorSchemes = {
-        # https://github.com/nix-community/plasma-manager/pull/638
-        latte = "${inputs.catppuccin-konsole}/themes/catppuccin-latte.colorscheme";
-        mocha = "${inputs.catppuccin-konsole}/themes/catppuccin-mocha.colorscheme";
-      };
+      customColorSchemes =
+        let
+          catppuccin-konsole = pkgs.fetchFromGitHub {
+            owner = "catppuccin";
+            repo = "konsole";
+            rev = "a4e18c1c8bba6c283ed3b539100050c3d9a80bee";
+            hash = lib.fakeHash;
+          };
+        in
+        {
+          # https://github.com/nix-community/plasma-manager/pull/638
+          latte = "${catppuccin-konsole}/themes/catppuccin-latte.colorscheme";
+          mocha = "${catppuccin-konsole}/themes/catppuccin-mocha.colorscheme";
+        };
       profiles.light = {
         colorScheme = "latte";
         font.name = "Hack";
@@ -203,37 +212,52 @@ in
   };
   home = {
     packages = [ apply-icc ];
-    file = {
-      xeniaSplashScreen = {
-        source = inputs.xenia-kde6;
-        target = ".local/share/plasma/look-and-feel/xenia";
+    file =
+      let
+        catppuccin-yakuake = pkgs.fetchFromGitHub {
+          owner = "catppuccin";
+          repo = "yakuake";
+          rev = "3b4fa644a83022b8e920f60f4eaf4aa59f420640";
+          hash = "sha256-90rhnbAD91Vu44MqpGDTH8nigvrnX82MsJxki0EnA9g=";
+        };
+        xenia-kde6 = pkgs.fetchFromGitHub {
+          owner = "astro-cyberpaws";
+          repo = "xenia-kde6";
+          tag = "v0.2";
+          hash = "sha256-HmF7wWMmWcnBD6xyHmyRjG3vH4hMhkBj2boOXxK8TM0=";
+        };
+      in
+      {
+        xeniaSplashScreen = {
+          source = xenia-kde6;
+          target = ".local/share/plasma/look-and-feel/xenia";
+        };
+        yakuakeLight = {
+          source = "${catppuccin-yakuake}/latte";
+          target = ".local/share/yakuake/kns_skins/latte";
+        };
+        yakuakeDark = {
+          source = "${catppuccin-yakuake}/mocha";
+          target = ".local/share/yakuake/kns_skins/mocha";
+        };
+        icon = {
+          # https://github.com/NixOS/nixpkgs/issues/163080
+          source = myLibs.const.AVATAR;
+          target = ".face.icon";
+        };
+        yakuake = {
+          source = "${pkgs.kdePackages.yakuake}/share/applications/org.kde.yakuake.desktop";
+          target = ".config/autostart/org.kde.yakuake.desktop";
+        };
+        apply-icc = {
+          source = builtins.toFile "icc.desktop" ''
+            [Desktop Entry]
+            Type=Application
+            Name=Apply ICC profile
+            Exec=apply-icc
+          '';
+          target = ".config/autostart/apply-icc.desktop";
+        };
       };
-      yakuakeLight = {
-        source = "${inputs.catppuccin-yakuake}/latte";
-        target = ".local/share/yakuake/kns_skins/latte";
-      };
-      yakuakeDark = {
-        source = "${inputs.catppuccin-yakuake}/mocha";
-        target = ".local/share/yakuake/kns_skins/mocha";
-      };
-      icon = {
-        # https://github.com/NixOS/nixpkgs/issues/163080
-        source = myLibs.const.AVATAR;
-        target = ".face.icon";
-      };
-      yakuake = {
-        source = "${pkgs.kdePackages.yakuake}/share/applications/org.kde.yakuake.desktop";
-        target = ".config/autostart/org.kde.yakuake.desktop";
-      };
-      apply-icc = {
-        source = builtins.toFile "icc.desktop" ''
-          [Desktop Entry]
-          Type=Application
-          Name=Apply ICC profile
-          Exec=apply-icc
-        '';
-        target = ".config/autostart/apply-icc.desktop";
-      };
-    };
   };
 }

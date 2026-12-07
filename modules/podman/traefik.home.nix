@@ -170,7 +170,7 @@ in
         autoUpdate = "registry";
       };
       traefik = {
-        image = "docker.io/library/traefik:latest";
+        image = "docker.io/library/traefik:v3"; # https://doc.traefik.io/traefik/migrate/v2-to-v3/
         volumes = [
           "/run/media/dawn/cubus/traefik:/letsencrypt"
           "${builtins.toFile "traefikConfig.json" (builtins.toJSON (traefikConfig "admin"))}:/etc/traefik/traefik.yml"
@@ -186,7 +186,7 @@ in
         autoUpdate = "registry";
       };
       traefik-friends = {
-        image = "docker.io/library/traefik:latest";
+        image = "docker.io/library/traefik:v3";
         volumes = [
           "/run/media/dawn/cubus/traefik-friends:/letsencrypt"
           "${builtins.toFile "traefikConfig.json" (builtins.toJSON (traefikConfig "friends"))}:/etc/traefik/traefik.yml"

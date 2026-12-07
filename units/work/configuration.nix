@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgsdarwin, ... }:
 {
   imports = [
     {
@@ -21,17 +21,22 @@
     security.pam.services.sudo_local.reattach = true;
     nix.linux-builder = {
       enable = true;
-      systems = [
-        "x86_64-linux"
-        "aarch64-linux"
-      ];
-      config.boot.binfmt.emulatedSystems = [ "x86_64-linux" ];
+      config = {
+        nix.settings.sandbox = false;
+      };
+      ephemeral = true;
+      package = pkgsdarwin.darwin.linux-builder;
       supportedFeatures = [
         "kvm"
         "benchmark"
         "big-parallel"
         "nixos-test"
       ];
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+      ];
+      config.boot.binfmt.emulatedSystems = [ "x86_64-linux" ];
     };
     launchd.daemons.linux-builder.serviceConfig = {
       StandardOutPath = "/var/log/darwin-builder.log";

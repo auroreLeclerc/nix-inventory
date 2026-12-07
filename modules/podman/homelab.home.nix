@@ -448,8 +448,8 @@ in
             environment = {
               FTLCONF_misc_readOnly = true;
               FTLCONF_webserver_api_allow_destructive = false;
-              FTLCONF_webserver_api_password = "";
-              FTLCONF_webserver_api_allowedHosts = "pi-hole;homer;traefik"; # unknown in spite of https://github.com/pi-hole/FTL/security/advisories/GHSA-322h-f873-hp54
+              FTLCONF_webserver_api_password = "admin";
+              # FTLCONF_webserver_api_allowedHosts = "pi-hole;homer;traefik"; # unknown in spite of https://github.com/pi-hole/FTL/security/advisories/GHSA-322h-f873-hp54
               # FTLCONF_webserver_api_allowedOrigins = "pi-hole;homer;traefik";
               FTLCONF_webserver_domain = "pi-hole";
               FTLCONF_dns_upstreams = "9.9.9.11;149.112.112.11;1.1.1.1;1.0.0.1";
@@ -641,23 +641,19 @@ in
           llama-cpp = {
             image = "ghcr.io/ggml-org/llama.cpp:server-vulkan";
             devices = [ "/dev/dri:/dev/dri" ];
-            volumes = [
-              # "${
-              #   builtins.fetchurl {
-              #     url = "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/main/Mainline_Support/Inkling-2-Mini-UD-Q4_K_XL.gguf_file";
-              #     sha256 = "1lrwiw422b2pdsbgsvvidak1vdxxgik265x6jwhrnbh7dxjpchp6";
-              #   }
-              # }:/mnt/models/Inkling-2-Mini-UD-Q8_K_XL.gguf"
-              # "${
-              #   builtins.fetchurl {
-              #     url = "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/main/mmproj-F16.gguf";
-              #     sha256 = "0prcz8f8j82s7fq49yl1lsp9hzbas8q2xm3vp9qh6vidxgzpbzrv";
-              #   }
-              # }:/mnt/models/mmproj-F16.gguf"
-            ];
+            #  volumes = let repo = newpkgs.fetchFromHuggingFace {
+            #        repoId = "unsloth/Inkling-2-Mini-GGUF";
+            #        rev = "d7af5e40520305b57c6b1b3c5933c45397ab64a3";
+            #        backend = "lfs";
+            #        sha256 = lib.fakeHash;
+            #      }; in [
+            #    "${repo}/Mainline_Support/Inkling-2-Mini-UD-Q4_K_XL.gguf_file:/mnt/models/Inkling-2-Mini-UD-Q8_K_XL.gguf"
+            #    "${repo}/mmproj-F16.gguf:/mnt/models/mmproj-F16.gguf"
+            #  ];
             environment = {
-              LLAMA_ARG_MODEL = "/models/Inkling-2-Mini-UD-Q4_K_XL.gguf";
-              LLAMA_ARG_MMPROJ = "/models/mmproj-F16.gguf";
+              # LLAMA_ARG_MODEL = "/models/Inkling-2-Mini-UD-Q4_K_XL.gguf";
+              LLAMA_ARG_HF_REPO = "unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL";
+              LLAMA_ARG_MMPROJ = "mmproj-F16";
               LLAMA_ARG_MMPROJ_OFFLOAD = false;
               LLAMA_ARG_N_GPU_LAYERS = "all";
               LLAMA_ARG_CPU_MOE = true;
@@ -709,7 +705,7 @@ in
               CF_FILENAME_MATCHER = "1.3.0";
               # CURSEFORGE_FILES = "@/extras/mods.txt";
               RCON_CMDS_STARTUP = "gamerule keepInventory true";
-              MEMORY = "12G";
+              MEMORY = "10G";
               USE_AIKAR_FLAGS = true;
               OPS = "Horror,Mogasdoor,Swannito";
               LOG_LEVEL = "warn";

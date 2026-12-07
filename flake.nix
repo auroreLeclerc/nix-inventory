@@ -1,17 +1,12 @@
 {
   description = "nix-inventory";
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
-    unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    oldpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
-    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
-    catppuccin.url = "github:catppuccin/nix/release-26.05";
+    oldpkgs.url = "https://channels.nixos.org/nixos-25.05/nixexprs.tar.xz";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
+    newpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+    darwinpkgs.url = "https://channels.nixos.org/nixpkgs-26.05-darwin/nixexprs.tar.zst";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     plasma-manager = {
@@ -19,8 +14,22 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
-    nix-flatpak.url = "github:gmodena/nix-flatpak/latest";
-    sops-nix.url = "github:Mic92/sops-nix";
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      inputs.nixpkgs.follows = "darwinpkgs";
+    };
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    catppuccin = {
+      url = "github:catppuccin/nix/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     jovian-nixos = {
       url = "github:Jovian-Experiments/Jovian-NixOS";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -29,6 +38,7 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-flatpak.url = "github:gmodena/nix-flatpak/latest";
     mrchromebox-scripts = {
       url = "github:MrChromebox/scripts";
       flake = false;
@@ -45,25 +55,15 @@
       url = "github:zortos293/Lichii/nx2";
       flake = false;
     };
-    catppuccin-konsole = {
-      url = "github:catppuccin/konsole";
-      flake = false;
-    };
-    catppuccin-yakuake = {
-      url = "github:catppuccin/yakuake";
-      flake = false;
-    };
-    xenia-kde6 = {
-      url = "github:astro-cyberpaws/xenia-kde6";
-      flake = false;
-    };
-    bizhawk = {
-      url = "github:TASEmulators/BizHawk/2.11.1";
-      flake = false;
-    };
   };
   outputs =
-    { nixpkgs, ... }@inputs:
+    {
+      nixpkgs,
+      oldpkgs,
+      newpkgs,
+      darwinpkgs,
+      ...
+    }@inputs:
     let
       inherit (nixpkgs) lib;
       myLibs = import ./lib/default.nix {
@@ -90,7 +90,7 @@
           isDarwin ? false,
           isLive ? false,
         }:
-        (if isDarwin then inputs.nix-darwin.lib.darwinSystem else lib.nixosSystem) {
+        let
           system = if isDarwin then "aarch64-darwin" else "x86_64-linux";
           specialArgs = {
             inherit
@@ -100,7 +100,20 @@
               isDarwin
               isLive
               ;
+            oldpkgs = import oldpkgs {
+              inherit system;
+            };
+            darwinpkgs = import darwinpkgs {
+              inherit system;
+            };
+            newpkgs = import newpkgs {
+              inherit system;
+            };
           };
+        in
+        (if isDarwin then inputs.nix-darwin.lib.darwinSystem else lib.nixosSystem) {
+          inherit system;
+          inherit specialArgs;
           modules = [
             ./modules/core/core.nix
             ./units/${unit}/configuration.nix
@@ -118,15 +131,7 @@
                   inputs.plasma-manager.homeModules.plasma-manager
                   inputs.nix-flatpak.homeManagerModules.nix-flatpak
                 ];
-                extraSpecialArgs = {
-                  inherit
-                    inputs
-                    myLibs
-                    isLinux
-                    isDarwin
-                    isLive
-                    ;
-                };
+                extraSpecialArgs = specialArgs;
               };
             }
           ]

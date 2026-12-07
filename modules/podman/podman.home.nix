@@ -3,7 +3,7 @@
   osConfig,
   lib,
   config,
-  inputs,
+  newpkgs,
   ...
 }:
 {
@@ -28,7 +28,7 @@
           ++ lib.optionals osConfig.services.desktopManager.plasma6.enable (
             with pkgs;
             [
-              inputs.unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.podman-desktop # podman 1.28.2 is unsecure
+              newpkgs.podman-desktop # podman 1.28.2 is unsecure
               podman-compose
             ]
           );
