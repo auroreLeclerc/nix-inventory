@@ -660,12 +660,12 @@ in
               LLAMA_ARG_CPU_MOE = true;
               LLAMA_ARG_FIT = "off";
               LLAMA_ARG_N_GPU_LAYERS = "all";
-              LLAMA_ARG_CTX_SIZE = "65536";
+              LLAMA_ARG_CTX_SIZE = "32768";
               LLAMA_ARG_FLASH_ATTN = "on";
               LLAMA_ARG_N_PARALLEL = "1";
               LLAMA_ARG_UBATCH = "16";
               LLAMA_ARG_BATCH = "16";
-              LLAMA_ARG_LOG_VERBOSITY = "4";
+              LLAMA_ARG_MMPROJ_OFFLOAD = "0";
               PORT = 9931;
             };
             extraPodmanArgs = [
