@@ -653,13 +653,11 @@ in
             volumes = [ "${osConfig.sops.secrets.sonarr.path}:/secret.txt" ];
             environment = {
               # LLAMA_ARG_MODEL = "/models/Inkling-2-Mini-UD-Q4_K_XL.gguf";
-              LLAMA_ARG_HF_REPO = "unsloth/Inkling-2-Mini-GGUF:UD-Q3_K_XL";
+              LLAMA_ARG_HF_REPO = "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL";
               # LLAMA_ARG_MMPROJ = "mmproj-F16";
               # LLAMA_ARG_API_KEY_FILE = "/secret.txt:ro";
               LLAMA_API_KEY = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
               LLAMA_ARG_CPU_MOE = true;
-              LLAMA_ARG_CACHE_TYPE_K = "q8_0";
-              LLAMA_ARG_CACHE_TYPE_V = "q8_0";
               PORT = 9931;
             };
             extraPodmanArgs = [
