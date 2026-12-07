@@ -666,7 +666,8 @@ in
               LLAMA_ARG_UBATCH = "16";
               LLAMA_ARG_BATCH = "16";
               LLAMA_ARG_MMPROJ_OFFLOAD = "0";
-              PORT = 9931;
+              LLAMA_ARG_LOG_VERBOSITY = "4";
+              PORT = 8080;
             };
             extraPodmanArgs = [
               "--health-cmd 'curl -f http://127.0.0.1:8080/health'"
