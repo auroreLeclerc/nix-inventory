@@ -3,7 +3,6 @@
   osConfig,
   lib,
   config,
-  newpkgs,
   ...
 }:
 {
@@ -28,7 +27,7 @@
           ++ lib.optionals osConfig.services.desktopManager.plasma6.enable (
             with pkgs;
             [
-              newpkgs.podman-desktop # podman 1.28.2 is unsecure
+              podman-desktop
               podman-compose
             ]
           );

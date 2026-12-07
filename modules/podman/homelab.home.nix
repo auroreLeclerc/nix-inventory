@@ -653,7 +653,7 @@ in
             environment = {
               # LLAMA_ARG_MODEL = "/models/Inkling-2-Mini-UD-Q4_K_XL.gguf";
               LLAMA_ARG_HF_REPO = "unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_XL";
-              LLAMA_ARG_MMPROJ = "mmproj-F16";
+              # LLAMA_ARG_MMPROJ = "mmproj-F16";
               LLAMA_ARG_MMPROJ_OFFLOAD = false;
               LLAMA_ARG_N_GPU_LAYERS = "all";
               LLAMA_ARG_CPU_MOE = true;
