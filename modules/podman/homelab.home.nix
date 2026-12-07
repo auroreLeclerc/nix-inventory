@@ -663,9 +663,9 @@ in
               LLAMA_ARG_CTX_SIZE = "32768";
               LLAMA_ARG_FLASH_ATTN = "on";
               LLAMA_ARG_N_PARALLEL = "1";
-              LLAMA_ARG_UBATCH = "16";
-              LLAMA_ARG_BATCH = "16";
               LLAMA_ARG_MMPROJ_OFFLOAD = "0";
+              LLAMA_ARG_CACHE_TYPE_K = "q8_0";
+              LLAMA_ARG_CACHE_TYPE_V = "q8_0";
               LLAMA_ARG_LOG_VERBOSITY = "4";
               PORT = 8080;
             };
