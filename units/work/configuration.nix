@@ -1,4 +1,4 @@
-{ pkgsdarwin, ... }:
+{ ... }:
 {
   imports = [
     {
@@ -25,7 +25,6 @@
         nix.settings.sandbox = false;
       };
       ephemeral = true;
-      package = pkgsdarwin.darwin.linux-builder;
       supportedFeatures = [
         "kvm"
         "benchmark"

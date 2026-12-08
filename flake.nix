@@ -61,7 +61,6 @@
       nixpkgs,
       oldpkgs,
       newpkgs,
-      darwinpkgs,
       ...
     }@inputs:
     let
@@ -101,9 +100,6 @@
               isLive
               ;
             oldpkgs = import oldpkgs {
-              inherit system;
-            };
-            darwinpkgs = import darwinpkgs {
               inherit system;
             };
             newpkgs = import newpkgs {
