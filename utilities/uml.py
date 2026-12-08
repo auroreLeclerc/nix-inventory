@@ -6,7 +6,6 @@ import re
 import logging
 import json
 from enum import Enum
-from urllib import request
 from pathlib import Path
 from hashlib import md5
 from kde_colors import MaterialColors
@@ -46,8 +45,6 @@ class UML():
     """Generator of UML"""
     __DIR_PATH = Path(__file__).parent
     __OUT_PATH = Path(__DIR_PATH/"inventory.puml")
-    __PUML_URL = "https://github.com/plantuml/plantuml/releases/latest/download/plantuml.jar"
-    __PUML_EXEC = "/tmp/plantuml.jar"
 
     @property
     def __logger(self):
@@ -184,12 +181,8 @@ class UML():
 
             # --- End
             file.write("@enduml\n")
-
-        if not Path(self.__PUML_EXEC).exists():
-            request.urlretrieve(self.__PUML_URL, self.__PUML_EXEC)
         subprocess.run([
-            "java", "-jar", self.__PUML_EXEC,
-            "-tsvg",
+            "plantuml", "-tsvg",
             self.__OUT_PATH
         ], check=True)
 

@@ -104,7 +104,6 @@
       deadnix
       typescript
       python3
-      graphviz
       sops
       jdk
       shellcheck
@@ -114,6 +113,7 @@
       delve
       pre-commit
       android-tools
+      plantuml
     ];
     file = {
       css = {
