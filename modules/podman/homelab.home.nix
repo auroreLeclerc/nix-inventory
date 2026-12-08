@@ -668,6 +668,7 @@ in
               LLAMA_ARG_THREADS = 4;
               LLAMA_ARG_UBATCH = 16;
               LLAMA_ARG_BATCH = 16;
+              LLAMA_ARG_DEVICE = "none";
               LLAMA_ARG_LOG_VERBOSITY = 4;
               PORT = 8080;
             };
