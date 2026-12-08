@@ -665,11 +665,9 @@ in
               LLAMA_ARG_CACHE_TYPE_V = "q8_0";
               LLAMA_ARG_FLASH_ATTN = true;
               LLAMA_ARG_N_PARALLEL = 1;
-              LLAMA_ARG_THREADS = 4;
-              LLAMA_ARG_UBATCH = 16;
-              LLAMA_ARG_BATCH = 16;
               LLAMA_ARG_DEVICE = "none";
               LLAMA_ARG_LOG_VERBOSITY = 4;
+              LLAMA_ARG_LOG_TIMESTAMPS = false;
               PORT = 8080;
             };
             extraPodmanArgs = [
