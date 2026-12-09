@@ -651,9 +651,9 @@ in
               LLAMA_ARG_LAZY_MODE = "on";
               LLAMA_ARG_NO_HOST = true;
               LLAMA_ARG_FIT = "off";
-              LLAMA_ARG_N_GPU_LAYERS = 99;
+              LLAMA_ARG_N_GPU_LAYERS = 0;
               LLAMA_ARG_CPU_MOE = true;
-              LLAMA_ARG_MMPROJ_OFFLOAD = false;
+              LLAMA_ARG_MMPROJ_OFFLOAD = true;
               LLAMA_ARG_CTX_SIZE = 24576;
               LLAMA_ARG_CACHE_TYPE_K = "q8_0";
               LLAMA_ARG_CACHE_TYPE_V = "q8_0";
