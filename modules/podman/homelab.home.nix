@@ -649,9 +649,9 @@ in
               LLAMA_API_KEY = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
               LLAMA_ARG_N_GPU_LAYERS = 99;
               LLAMA_ARG_N_CPU_MOE = 99;
-              # LLAMA_ARG_KV_OFFLOAD removed → KV cache goes to VRAM
-              LLAMA_ARG_MMPROJ_OFFLOAD = true;
-              LLAMA_ARG_CTX_SIZE = 32768; # see VRAM budget below
+              LLAMA_ARG_MMPROJ_OFFLOAD = false;
+              LLAMA_ARG_CTX_SIZE = 32768;
+              LLAMA_ARG_UBATCH = 128;
               LLAMA_ARG_CACHE_TYPE_K = "q8_0";
               LLAMA_ARG_CACHE_TYPE_V = "q8_0";
               LLAMA_ARG_FLASH_ATTN = true;
