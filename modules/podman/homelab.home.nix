@@ -657,6 +657,7 @@ in
               LLAMA_ARG_N_PARALLEL = 1;
               LLAMA_ARG_LOG_VERBOSITY = 4;
               LLAMA_ARG_LOG_TIMESTAMPS = false;
+              LLAMA_ARG_NO_HOST = true;
               PORT = 8080;
             };
             extraPodmanArgs = [
