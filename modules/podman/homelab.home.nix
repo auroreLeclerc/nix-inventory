@@ -642,15 +642,16 @@ in
             image = "ghcr.io/ggml-org/llama.cpp:server-vulkan";
             devices = [ "/dev/dri:/dev/dri" ];
             volumes = [ "${osConfig.sops.secrets.sonarr.path}:/secret.txt" ];
-            exec = "--no-op-offload";
+            # exec = "--no-op-offload";
             environment = {
               LLAMA_ARG_HF_REPO = "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL";
               # LLAMA_ARG_API_KEY_FILE = "/secret.txt:ro";
               LLAMA_API_KEY = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
-              LLAMA_ARG_N_GPU_LAYERS = 0;
-              LLAMA_ARG_KV_OFFLOAD = false;
+              LLAMA_ARG_N_GPU_LAYERS = 99;
+              LLAMA_ARG_N_CPU_MOE = 99;
+              # LLAMA_ARG_KV_OFFLOAD removed → KV cache goes to VRAM
               LLAMA_ARG_MMPROJ_OFFLOAD = true;
-              LLAMA_ARG_CTX_SIZE = 65536;
+              LLAMA_ARG_CTX_SIZE = 32768; # see VRAM budget below
               LLAMA_ARG_CACHE_TYPE_K = "q8_0";
               LLAMA_ARG_CACHE_TYPE_V = "q8_0";
               LLAMA_ARG_FLASH_ATTN = true;
