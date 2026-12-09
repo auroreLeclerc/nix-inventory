@@ -641,20 +641,10 @@ in
           llama-cpp = {
             image = "ghcr.io/ggml-org/llama.cpp:server-vulkan";
             devices = [ "/dev/dri:/dev/dri" ];
-            #  volumes = let repo = newpkgs.fetchFromHuggingFace {
-            #        repoId = "unsloth/Inkling-2-Mini-GGUF";
-            #        rev = "d7af5e40520305b57c6b1b3c5933c45397ab64a3";
-            #        backend = "lfs";
-            #        sha256 = lib.fakeHash;
-            #      }; in [
-            #    "${repo}/Mainline_Support/Inkling-2-Mini-UD-Q4_K_XL.gguf_file:/mnt/models/Inkling-2-Mini-UD-Q8_K_XL.gguf"
-            #    "${repo}/mmproj-F16.gguf:/mnt/models/mmproj-F16.gguf"
-            #  ];
             volumes = [ "${osConfig.sops.secrets.sonarr.path}:/secret.txt" ];
+            cmd = [ "--no-op-offload" ];
             environment = {
-              # LLAMA_ARG_MODEL = "/models/Inkling-2-Mini-UD-Q4_K_XL.gguf";
               LLAMA_ARG_HF_REPO = "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL";
-              # LLAMA_ARG_MMPROJ = "mmproj-F16";
               # LLAMA_ARG_API_KEY_FILE = "/secret.txt:ro";
               LLAMA_API_KEY = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
               LLAMA_ARG_N_GPU_LAYERS = 0;
@@ -665,7 +655,6 @@ in
               LLAMA_ARG_CACHE_TYPE_V = "q8_0";
               LLAMA_ARG_FLASH_ATTN = true;
               LLAMA_ARG_N_PARALLEL = 1;
-              LLAMA_ARG_DEVICE = "none";
               LLAMA_ARG_LOG_VERBOSITY = 4;
               LLAMA_ARG_LOG_TIMESTAMPS = false;
               PORT = 8080;
