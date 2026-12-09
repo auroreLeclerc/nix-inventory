@@ -642,7 +642,7 @@ in
             image = "ghcr.io/ggml-org/llama.cpp:server-vulkan";
             devices = [ "/dev/dri:/dev/dri" ];
             volumes = [ "${osConfig.sops.secrets.sonarr.path}:/secret.txt" ];
-            # exec = "--no-op-offload";
+            exec = "--no-op-offload";
             environment = {
               LLAMA_ARG_HF_REPO = "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL";
               # LLAMA_ARG_API_KEY_FILE = "/secret.txt:ro";
@@ -651,7 +651,6 @@ in
               LLAMA_ARG_N_CPU_MOE = 99;
               LLAMA_ARG_MMPROJ_OFFLOAD = false;
               LLAMA_ARG_CTX_SIZE = 32768;
-              LLAMA_ARG_UBATCH = 128;
               LLAMA_ARG_CACHE_TYPE_K = "q8_0";
               LLAMA_ARG_CACHE_TYPE_V = "q8_0";
               LLAMA_ARG_FLASH_ATTN = true;
