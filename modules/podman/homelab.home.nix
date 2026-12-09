@@ -644,7 +644,7 @@ in
             volumes = [ "${osConfig.sops.secrets.sonarr.path}:/secret.txt" ];
             exec = "--no-op-offload";
             environment = {
-              LLAMA_ARG_HF_REPO = "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL";
+              LLAMA_ARG_HF_REPO = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M";
               # LLAMA_ARG_API_KEY_FILE = "/secret.txt:ro";
               LLAMA_API_KEY = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
               LLAMA_ARG_N_GPU_LAYERS = 99;
