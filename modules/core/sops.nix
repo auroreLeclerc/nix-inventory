@@ -8,22 +8,10 @@
     age.keyFile = myLibs.const.AGE_KEY_FILE;
     defaultSopsFile = ./secrets/secrets.yml;
     secrets = {
-      mail = {
-        mode = "0444";
-        owner = "dawn";
-      };
-      ip = {
-        mode = "0444";
-        owner = "dawn";
-      };
-      dns = {
-        mode = "0444";
-        owner = "dawn";
-      };
-      duck = {
-        mode = "0444";
-        owner = "dawn";
-      };
+      mail = { };
+      ip = { };
+      dns = { };
+      duck = { };
       jellyfin = {
         mode = "0444";
         owner = "dawn";
@@ -52,10 +40,7 @@
         mode = "0444";
         owner = "dawn";
       };
-      dns-friends = {
-        mode = "0444";
-        owner = "dawn";
-      };
+      dns-friends = { };
     };
   };
 }

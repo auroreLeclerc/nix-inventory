@@ -449,9 +449,7 @@ in
               FTLCONF_misc_readOnly = true;
               FTLCONF_webserver_api_allow_destructive = false;
               FTLCONF_webserver_api_password = "admin";
-              # FTLCONF_webserver_api_allowedHosts = "pi-hole;homer;traefik"; # unknown in spite of https://github.com/pi-hole/FTL/security/advisories/GHSA-322h-f873-hp54
-              # FTLCONF_webserver_api_allowedOrigins = "pi-hole;homer;traefik";
-              FTLCONF_webserver_domain = "pi-hole";
+              FTLCONF_webserver_domain = "pi-hole.${secrets.dns}";
               FTLCONF_dns_upstreams = "9.9.9.11;149.112.112.11;1.1.1.1;1.0.0.1";
               FTLCONF_ntp_sync_active = false;
               FTLCONF_ntp_ipv4_active = false;
@@ -644,10 +642,10 @@ in
             volumes = [ "${osConfig.sops.secrets.sonarr.path}:/secret.txt" ];
             exec = "--no-op-offload";
             environment = {
-              LLAMA_ARG_HF_REPO = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M";
+              LLAMA_ARG_HF_REPO = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q3_K_XL";
               # LLAMA_ARG_API_KEY_FILE = "/secret.txt:ro";
               LLAMA_API_KEY = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
-              LLAMA_ARG_LOAD_MODE = "mmap"; # required by LLAMA_ARG_LAZY_MODE
+              LLAMA_ARG_LOAD_MODE = "mmap";
               LLAMA_ARG_LAZY_MODE = "on";
               LLAMA_ARG_NO_HOST = true;
               LLAMA_ARG_FIT = "off";
@@ -657,7 +655,7 @@ in
               LLAMA_ARG_IMAGE_MAX_TOKENS = 1024;
               LLAMA_ARG_CTX_SIZE = 24576;
               LLAMA_ARG_CACHE_TYPE_K = "q8_0";
-              LLAMA_ARG_CACHE_TYPE_V = "q8_0";
+              LLAMA_ARG_CACHE_TYPE_V = "q4_0";
               LLAMA_ARG_FLASH_ATTN = "on";
               LLAMA_ARG_N_PARALLEL = 1;
               LLAMA_ARG_LOG_VERBOSITY = 4;
