@@ -100,6 +100,7 @@ in
                         jellyfin-friends = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jellyfin.svg";
                         llama-cpp = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/llama-cpp.svg";
                         traefik-friends = exceptions.traefik;
+                        openzim = "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/mcp.svg";
                       };
                     in
                     if (builtins.hasAttr name exceptions) then
@@ -140,8 +141,8 @@ in
               ];
             }
             {
-              name = "Fun times";
-              icon = "fa-solid nf-md-cards_playing";
+              name = "Multimédia";
+              icon = "fa-solid movie_play";
               items = [
                 widgets.jellyfin
                 widgets.jellyfin-friends
@@ -176,9 +177,17 @@ in
                 widgets.miniflux
                 widgets.logseq
                 widgets.reactive-resume
+                widgets.changedetection
+              ];
+            }
+            {
+              name = "AI";
+              icon = "fa-solid robot_confused";
+              items = [
                 widgets.llama-cpp
                 widgets.llmfit
-                widgets.changedetection
+                widgets.kiwix
+                widgets.openzim
               ];
             }
           ];

@@ -371,11 +371,11 @@ in
           };
           vaultwarden = {
             image = "docker.io/vaultwarden/server:latest";
-            # userNS = "keep-id:uid=999,gid=999";
             environment = {
               PORT = 80;
               DOMAIN = "https://vaultwarden.${secrets.dns}/";
-              SIGNUPS_ALLOWED = "false";
+              SIGNUPS_ALLOWED = true;
+              INVITATIONS_ALLOWED = false;
             };
             volumes = [ "/run/media/dawn/cubus/vaultwarden:/data" ];
             extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:80/alive'" ];
@@ -448,7 +448,7 @@ in
             environment = {
               FTLCONF_misc_readOnly = true;
               FTLCONF_webserver_api_allow_destructive = false;
-              FTLCONF_webserver_api_password = "admin";
+              # FTLCONF_webserver_api_password = "admin";
               FTLCONF_webserver_domain = "pi-hole.${secrets.dns}";
               FTLCONF_dns_upstreams = "9.9.9.11;149.112.112.11;1.1.1.1;1.0.0.1";
               FTLCONF_ntp_sync_active = false;
@@ -636,27 +636,39 @@ in
             network = [ "admin" ];
             autoUpdate = "registry";
           };
+          # llama-cpp = {
+          #   image = "ghcr.io/ggml-org/llama.cpp:server-vulkan";
+          #   devices = [ "/dev/dri:/dev/dri" ];
+          #   volumes = [ "${osConfig.sops.secrets.sonarr.path}:/secret.txt" ];
+          #   exec = "--no-op-offload";
+          #   environment = {
+          #     LLAMA_ARG_HF_REPO = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q3_K_XL";
+          #     # LLAMA_ARG_API_KEY_FILE = "/secret.txt:ro";
+          #     LLAMA_API_KEY = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
+          #     LLAMA_ARG_LOAD_MODE = "mmap";
+          #     LLAMA_ARG_LAZY_MODE = "on";
+          #     LLAMA_ARG_NO_HOST = true;
+          #     LLAMA_ARG_FIT = "off";
+          #     LLAMA_ARG_N_GPU_LAYERS = 0;
+          #     LLAMA_ARG_CPU_MOE = true;
+          #     LLAMA_ARG_MMPROJ_OFFLOAD = true;
+          #     LLAMA_ARG_IMAGE_MAX_TOKENS = 1024;
+          #     LLAMA_ARG_CTX_SIZE = 24576;
+          #     LLAMA_ARG_CACHE_TYPE_K = "q8_0";
+          #     LLAMA_ARG_CACHE_TYPE_V = "q4_0";
+          #     LLAMA_ARG_FLASH_ATTN = "on";
+          #     LLAMA_ARG_N_PARALLEL = 1;
+          #     LLAMA_ARG_LOG_VERBOSITY = 4;
+          #     LLAMA_ARG_LOG_TIMESTAMPS = false;
+          #     PORT = 8080;
+          #   };
           llama-cpp = {
             image = "ghcr.io/ggml-org/llama.cpp:server-vulkan";
             devices = [ "/dev/dri:/dev/dri" ];
-            volumes = [ "${osConfig.sops.secrets.sonarr.path}:/secret.txt" ];
-            exec = "--no-op-offload";
             environment = {
-              LLAMA_ARG_HF_REPO = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q3_K_XL";
-              # LLAMA_ARG_API_KEY_FILE = "/secret.txt:ro";
+              LLAMA_ARG_HF_REPO = "PleIAs/Pleias-RAG-1B-gguf";
               LLAMA_API_KEY = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
-              LLAMA_ARG_LOAD_MODE = "mmap";
-              LLAMA_ARG_LAZY_MODE = "on";
-              LLAMA_ARG_NO_HOST = true;
-              LLAMA_ARG_FIT = "off";
-              LLAMA_ARG_N_GPU_LAYERS = 0;
               LLAMA_ARG_CPU_MOE = true;
-              LLAMA_ARG_MMPROJ_OFFLOAD = true;
-              LLAMA_ARG_IMAGE_MAX_TOKENS = 1024;
-              LLAMA_ARG_CTX_SIZE = 24576;
-              LLAMA_ARG_CACHE_TYPE_K = "q8_0";
-              LLAMA_ARG_CACHE_TYPE_V = "q4_0";
-              LLAMA_ARG_FLASH_ATTN = "on";
               LLAMA_ARG_N_PARALLEL = 1;
               LLAMA_ARG_LOG_VERBOSITY = 4;
               LLAMA_ARG_LOG_TIMESTAMPS = false;
@@ -672,6 +684,61 @@ in
             network = [ "admin" ];
             autoUpdate = "registry";
           };
+          kiwix = {
+            image = "ghcr.io/kiwix/kiwix-serve:latest";
+            volumes = [ "/run/media/dawn/cubus/kiwix:/data" ];
+            environment = {
+              DOWNLOAD = [
+                "https://lb.download.kiwix.org/zim/other/pokepedia_fr_all_nopic_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_nix_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/other/archlinux_en_all_maxi_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/zimit/developer.mozilla.org_en_all_2026-11.zim"
+                "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_man_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_chemistry_nopic_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_computer_nopic_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_history_nopic_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_mathematics_nopic_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_medicine_nopic_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_molcell_nopic_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_physics_nopic_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_sociology_nopic_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_physics_nopic_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_nopic_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_mathematics_nopic_2026-09.zim"
+                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_history_nopic_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_computer_nopic_2026-09.zim"
+                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_chemistry_nopic_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_zsh_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_svg_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_markdown_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/other/lgbtqia.wiki_en_all_maxi_2026-10.zim"
+                "https://lb.download.kiwix.org/zim/wikiquote/wikiquote_fr_all_nopic_2026-11.zim"
+                "https://lb.download.kiwix.org/zim/wikiquote/wikiquote_en_all_nopic_2026-10.zim"
+              ];
+              PORT = 8080;
+            };
+          };
+          openzim = {
+            image = "ghcr.io/cameronrye/openzim-mcp:latest";
+            volumes = [
+              "/srv/zim:/data:ro"
+              "/run/media/dawn/cache/openzim:/home/appuser/.cache/openzim-mcp"
+            ];
+            environment = {
+              OPENZIM_MCP_AUTH_TOKEN = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
+              OPENZIM_MCP_CACHE__PERSISTENCE_ENABLED = true;
+              OPENZIM_MCP_CACHE__PERSISTENCE_PATH = "/home/appuser/.cache/openzim-mcp/cache.json";
+              PORT = 8000;
+            };
+            extraPodmanArgs = [
+              "--health-cmd 'python -c import urllib.request,sys; sys.exit(0 if urllib.request.urlopen(\\'http://localhost:8000/readyz\\').getcode()==200 else 1)'"
+              "--health-interval 30s"
+              "--health-timeout 5s"
+              "--health-retries 3"
+              "--health-start-period 10s"
+            ];
+          };
+
           llmfit = {
             image = "ghcr.io/alexsjones/llmfit:latest";
             exec = "serve --host 0.0.0.0 --port 8787";

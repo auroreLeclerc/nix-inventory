@@ -202,11 +202,12 @@ in
         autoUpdate = "registry";
       };
       error-pages = {
-        image = "ghcr.io/tarampampam/error-pages:3";
+        image = "ghcr.io/tarampampam/error-pages:4";
         environment = {
           PORT = lib.mkIf debug 8080;
-          TEMPLATE_NAME = "connection";
+          TEMPLATE_NAME = "app-down";
         };
+        extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:8080/health'" ];
         network = [
           "admin"
           "friends"
