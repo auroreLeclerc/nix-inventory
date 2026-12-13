@@ -452,7 +452,7 @@ in
               FTLCONF_misc_readOnly = true;
               FTLCONF_misc_privacylevel = 3;
               FTLCONF_webserver_api_allow_destructive = false;
-              FTLCONF_webserver_domain = secrets.dns;
+              FTLCONF_webserver_domain = "homer.${secrets.dns}";
               FTLCONF_dns_upstreams = "9.9.9.11;149.112.112.11;1.1.1.1;1.0.0.1";
               FTLCONF_dns_queryLogging = false;
               FTLCONF_ntp_sync_active = false;
@@ -463,7 +463,7 @@ in
             };
             extraPodmanArgs = [
               "--health-cmd 'dig +norecurse +retry=0 @127.0.0.1 pi.hole'"
-              "--hostname pi-hole"
+              "--hostname 'pi-hole.${secrets.dns}'"
             ];
             ip4 = "172.18.0.253";
             network = [ "admin" ];
@@ -736,7 +736,7 @@ in
             ];
             environment = {
               OPENZIM_MCP_AUTH_TOKEN = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
-              OPENZIM_MCP_CORS_ORIGINS = builtins.toJSON [ "https://llama-cpp.${secrets.dns}" ];
+              OPENZIM_MCP_CORS_ORIGINS = "[ \"https://llama-cpp.${secrets.dns}\" ]"; # https://cameronrye.github.io/openzim-mcp/docs/http-and-docker-deployment/#cors
               OPENZIM_MCP_CACHE__PERSISTENCE_ENABLED = true;
               OPENZIM_MCP_CACHE__PERSISTENCE_PATH = "/home/appuser/.cache/openzim-mcp/cache.json";
               OPENZIM_MCP_TRANSPORT = "http";
