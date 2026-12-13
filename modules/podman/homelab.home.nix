@@ -452,13 +452,12 @@ in
               FTLCONF_misc_readOnly = true;
               FTLCONF_misc_privacylevel = 3;
               FTLCONF_webserver_api_allow_destructive = false;
-              FTLCONF_webserver_domain = "pi-hole.${secrets.dns}";
+              FTLCONF_webserver_domain = secrets.dns;
               FTLCONF_dns_upstreams = "9.9.9.11;149.112.112.11;1.1.1.1;1.0.0.1";
               FTLCONF_dns_queryLogging = false;
               FTLCONF_ntp_sync_active = false;
               FTLCONF_ntp_ipv4_active = false;
               FTLCONF_ntp_ipv6_active = false;
-              FTLCONF_database_maxDBdays = 0;
               inherit (lsio) TZ;
               PORT = 80;
             };
@@ -737,11 +736,10 @@ in
             ];
             environment = {
               OPENZIM_MCP_AUTH_TOKEN = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
-              OPENZIM_MCP_CORS_ORIGINS = "['https://llama-cpp.${secrets.dns}']";
+              OPENZIM_MCP_CORS_ORIGINS = builtins.toJSON [ "https://llama-cpp.${secrets.dns}" ];
               OPENZIM_MCP_CACHE__PERSISTENCE_ENABLED = true;
               OPENZIM_MCP_CACHE__PERSISTENCE_PATH = "/home/appuser/.cache/openzim-mcp/cache.json";
               OPENZIM_MCP_TRANSPORT = "http";
-              OPENZIM_MCP_HOST = "0.0.0.0";
               PORT = 8000;
             };
             extraPodmanArgs = [
