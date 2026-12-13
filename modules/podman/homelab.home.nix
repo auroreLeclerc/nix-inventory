@@ -688,33 +688,34 @@ in
             image = "ghcr.io/kiwix/kiwix-serve:latest";
             volumes = [ "/run/media/dawn/cubus/kiwix:/data" ];
             environment = {
-              DOWNLOAD = [
-                "https://lb.download.kiwix.org/zim/other/pokepedia_fr_all_nopic_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_nix_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/other/archlinux_en_all_maxi_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/zimit/developer.mozilla.org_en_all_2026-11.zim"
-                "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_man_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_chemistry_nopic_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_computer_nopic_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_history_nopic_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_mathematics_nopic_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_medicine_nopic_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_molcell_nopic_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_physics_nopic_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_sociology_nopic_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_physics_nopic_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_nopic_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_mathematics_nopic_2026-09.zim"
-                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_history_nopic_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_computer_nopic_2026-09.zim"
-                "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_chemistry_nopic_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_zsh_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_svg_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_markdown_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/other/lgbtqia.wiki_en_all_maxi_2026-10.zim"
-                "https://lb.download.kiwix.org/zim/wikiquote/wikiquote_fr_all_nopic_2026-11.zim"
-                "https://lb.download.kiwix.org/zim/wikiquote/wikiquote_en_all_nopic_2026-10.zim"
-              ];
+              DOWNLOAD = "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_man_2026-10.zim";
+              # DOWNLOAD = [
+              #   "https://lb.download.kiwix.org/zim/other/pokepedia_fr_all_nopic_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_nix_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/other/archlinux_en_all_maxi_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/zimit/developer.mozilla.org_en_all_2026-11.zim"
+              #   "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_man_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_chemistry_nopic_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_computer_nopic_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_history_nopic_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_mathematics_nopic_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_medicine_nopic_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_molcell_nopic_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_physics_nopic_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_sociology_nopic_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_physics_nopic_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_nopic_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_mathematics_nopic_2026-09.zim"
+              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_history_nopic_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_computer_nopic_2026-09.zim"
+              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_chemistry_nopic_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_zsh_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_svg_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_markdown_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/other/lgbtqia.wiki_en_all_maxi_2026-10.zim"
+              #   "https://lb.download.kiwix.org/zim/wikiquote/wikiquote_fr_all_nopic_2026-11.zim"
+              #   "https://lb.download.kiwix.org/zim/wikiquote/wikiquote_en_all_nopic_2026-10.zim"
+              # ];
               PORT = 8080;
             };
           };
@@ -738,7 +739,6 @@ in
               "--health-start-period 10s"
             ];
           };
-
           llmfit = {
             image = "ghcr.io/alexsjones/llmfit:latest";
             exec = "serve --host 0.0.0.0 --port 8787";
