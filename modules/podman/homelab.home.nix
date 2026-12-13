@@ -736,10 +736,12 @@ in
             ];
             environment = {
               OPENZIM_MCP_AUTH_TOKEN = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
-              OPENZIM_MCP_CORS_ORIGINS = "[ \"https://llama-cpp.${secrets.dns}\" ]"; # https://cameronrye.github.io/openzim-mcp/docs/http-and-docker-deployment/#cors
+              OPENZIM_MCP_ALLOWED_HOSTS = "[ \"https://llama-cpp.${secrets.dns}\" ]";
+              OPENZIM_MCP_CORS_ORIGINS = "[ \"https://openzim.${secrets.dns}\" ]";
               OPENZIM_MCP_CACHE__PERSISTENCE_ENABLED = true;
               OPENZIM_MCP_CACHE__PERSISTENCE_PATH = "/home/appuser/.cache/openzim-mcp/cache.json";
               OPENZIM_MCP_TRANSPORT = "http";
+              OPENZIM_MCP_HOST = "0.0.0.0";
               PORT = 8000;
             };
             extraPodmanArgs = [
