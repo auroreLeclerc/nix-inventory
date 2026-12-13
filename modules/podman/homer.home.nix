@@ -142,7 +142,7 @@ in
             }
             {
               name = "Multimédia";
-              icon = "fa-solid movie_play";
+              icon = "fa-solid nf-md-movie";
               items = [
                 widgets.jellyfin
                 widgets.jellyfin-friends
@@ -182,7 +182,7 @@ in
             }
             {
               name = "AI";
-              icon = "fa-solid robot_confused";
+              icon = "fa-solid nf-md-robot_confused";
               items = [
                 widgets.llama-cpp
                 widgets.llmfit

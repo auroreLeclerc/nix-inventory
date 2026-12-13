@@ -326,11 +326,14 @@ in
               "/run/media/dawn/bellum/new_Music:/data/music:ro"
               "/run/media/dawn/cubus/jellyfin:/config"
               "/run/media/dawn/cache/jellyfin:/config/cache"
-              "${myLibs.const.AVATAR}:/users/horror/profile.gif"
+              "${myLibs.const.AVATAR}:/users/Aurore/profile.gif"
             ];
             devices = [ "/dev/dri:/dev/dri" ];
             extraPodmanArgs = [ "--health-cmd 'curl -i http://127.0.0.1:8096/health'" ];
-            network = [ "admin" ];
+            network = [
+              "admin"
+              "friends"
+            ];
             autoUpdate = "registry";
           };
           lidarr = {
@@ -447,18 +450,21 @@ in
               ];
             environment = {
               FTLCONF_misc_readOnly = true;
+              FTLCONF_misc_privacylevel = 3;
               FTLCONF_webserver_api_allow_destructive = false;
-              # FTLCONF_webserver_api_password = "admin";
               FTLCONF_webserver_domain = "pi-hole.${secrets.dns}";
               FTLCONF_dns_upstreams = "9.9.9.11;149.112.112.11;1.1.1.1;1.0.0.1";
+              FTLCONF_dns_queryLogging = false;
               FTLCONF_ntp_sync_active = false;
               FTLCONF_ntp_ipv4_active = false;
               FTLCONF_ntp_ipv6_active = false;
+              FTLCONF_database_maxDBdays = 0;
               inherit (lsio) TZ;
               PORT = 80;
             };
             extraPodmanArgs = [
-              "--health-cmd 'dig +norecurse +retry=0 @127.0.0.1 pi.hole' --hostname '${osConfig.networking.hostName}'"
+              "--health-cmd 'dig +norecurse +retry=0 @127.0.0.1 pi.hole'"
+              "--hostname pi-hole"
             ];
             ip4 = "172.18.0.253";
             network = [ "admin" ];
@@ -492,7 +498,7 @@ in
               "/run/media/dawn/cubus/photoprism/import/:/photoprism/import"
               "/run/media/dawn/cubus/photoprism:/photoprism/storage"
             ];
-            extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:2342/api/v1/status '" ];
+            extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:2342/api/v1/status'" ];
             network = [ "admin" ];
             autoUpdate = "registry";
           };
@@ -719,6 +725,7 @@ in
               # ];
               PORT = 8080;
             };
+            extraPodmanArgs = [ "--health-cmd 'wget -q --spider http://127.0.0.1:8080/ || exit 1'" ];
             network = [ "admin" ];
             autoUpdate = "registry";
           };
@@ -732,6 +739,8 @@ in
               OPENZIM_MCP_AUTH_TOKEN = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
               OPENZIM_MCP_CACHE__PERSISTENCE_ENABLED = true;
               OPENZIM_MCP_CACHE__PERSISTENCE_PATH = "/home/appuser/.cache/openzim-mcp/cache.json";
+              OPENZIM_MCP_TRANSPORT = "http";
+              OPENZIM_MCP_HOST = "0.0.0.0";
               PORT = 8000;
             };
             extraPodmanArgs = [

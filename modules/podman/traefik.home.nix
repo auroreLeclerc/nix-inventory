@@ -205,7 +205,7 @@ in
         image = "ghcr.io/tarampampam/error-pages:4";
         environment = {
           PORT = lib.mkIf debug 8080;
-          TEMPLATE_NAME = "app-down";
+          TEMPLATE_NAME = "connection";
         };
         extraPodmanArgs = [ "--health-cmd 'httpcheck http://127.0.0.1:8080/health'" ];
         network = [
