@@ -721,7 +721,7 @@ in
           openzim = {
             image = "ghcr.io/cameronrye/openzim-mcp:latest";
             volumes = [
-              "/srv/zim:/data:ro"
+              "/run/media/dawn/cubus/kiwix:/data:ro"
               "/run/media/dawn/cache/openzim:/home/appuser/.cache/openzim-mcp"
             ];
             environment = {
