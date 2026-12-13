@@ -686,6 +686,7 @@ in
           };
           kiwix = {
             image = "ghcr.io/kiwix/kiwix-serve:latest";
+            userNS = "keep-id:uid=1001,gid=1001";
             volumes = [ "/run/media/dawn/cubus/kiwix:/data" ];
             environment = {
               DOWNLOAD = "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_man_2026-10.zim";
