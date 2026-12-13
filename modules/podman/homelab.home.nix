@@ -718,6 +718,8 @@ in
               # ];
               PORT = 8080;
             };
+            network = [ "admin" ];
+            autoUpdate = "registry";
           };
           openzim = {
             image = "ghcr.io/cameronrye/openzim-mcp:latest";
@@ -738,6 +740,8 @@ in
               "--health-retries 3"
               "--health-start-period 10s"
             ];
+            network = [ "admin" ];
+            autoUpdate = "registry";
           };
           llmfit = {
             image = "ghcr.io/alexsjones/llmfit:latest";

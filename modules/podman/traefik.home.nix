@@ -207,7 +207,7 @@ in
           PORT = lib.mkIf debug 8080;
           TEMPLATE_NAME = "app-down";
         };
-        extraPodmanArgs = [ "--health-cmd 'curl -f http://127.0.0.1:8080/health'" ];
+        extraPodmanArgs = [ "--health-cmd 'httpcheck http://127.0.0.1:8080/health'" ];
         network = [
           "admin"
           "friends"
