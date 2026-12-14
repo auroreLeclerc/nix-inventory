@@ -41,6 +41,8 @@
         owner = "dawn";
       };
       dns-friends = { };
+      hcping = { };
+      hcping_minecraft = { };
     };
   };
 }

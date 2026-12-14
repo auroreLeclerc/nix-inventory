@@ -35,6 +35,8 @@
         miniflux = mkSecretOption "miniflux";
         paperless = mkSecretOption "paperless";
         dns-friends = mkSecretOption "dns-friends";
+        hcping = mkSecretOption "hcping";
+        hcping_minecraft = mkSecretOption "hcping_minecraft";
       };
   };
   config.secrets.values =
@@ -54,5 +56,7 @@
       miniflux = readSecret config.sops.secrets.miniflux.path;
       paperless = readSecret config.sops.secrets.paperless.path;
       dns-friends = readSecret config.sops.secrets.dns-friends.path;
+      hcping = readSecret config.sops.secrets.hcping.path;
+      hcping_minecraft = readSecret config.sops.secrets.hcping_minecraft.path;
     };
 }
