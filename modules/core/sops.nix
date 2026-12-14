@@ -41,8 +41,14 @@
         owner = "dawn";
       };
       dns-friends = { };
-      hcping = { };
-      hcping_minecraft = { };
+      hcping = {
+        mode = "0444";
+        owner = "dawn";
+      };
+      hcping_minecraft = {
+        mode = "0444";
+        owner = "dawn";
+      };
     };
   };
 }

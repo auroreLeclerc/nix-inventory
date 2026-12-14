@@ -837,7 +837,11 @@ in
         healthcheck_minecraft = {
           Service = {
             Type = "oneshot";
-            ExecStart = "/etc/profiles/per-user/dawn/bin/podman healthcheck run minecraft-server && ${pkgs.curl}/bin/curl -fsS -m 10 --retry 5 -o /dev/null 'https://hc-ping.com/${secrets.hcping_minecraft}'";
+            ExecStart = pkgs.writeShellScript "healthcheck-minecraft" ''
+              set -euo pipefail
+              UUID="$(cat /run/secrets/hcping_minecraft)" # FIXME
+              ${pkgs.podman}/bin/podman healthcheck run minecraft-server && ${pkgs.curl}/bin/curl -fsS -m 10 --retry 5 -o /dev/null https://hc-ping.com/${secrets.hcping_minecraft}
+            '';
           };
         };
       };
