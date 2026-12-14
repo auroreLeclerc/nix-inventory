@@ -671,7 +671,7 @@ in
             image = "ghcr.io/ggml-org/llama.cpp:server-vulkan";
             devices = [ "/dev/dri:/dev/dri" ];
             environment = {
-              LLAMA_ARG_HF_REPO = "PleIAs/Pleias-RAG-1B-gguf";
+              LLAMA_ARG_HF_REPO = "unsloth/Ministral-3-3B-Instruct-2512-GGUF:IQ4_XS";
               LLAMA_API_KEY = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
               LLAMA_ARG_CPU_MOE = true;
               LLAMA_ARG_N_PARALLEL = 1;
