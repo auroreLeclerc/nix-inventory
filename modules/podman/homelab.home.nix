@@ -746,6 +746,7 @@ in
               OPENZIM_MCP_CACHE__PERSISTENCE_PATH = "/home/appuser/.cache/openzim-mcp/cache.json";
               OPENZIM_MCP_TRANSPORT = "http";
               OPENZIM_MCP_TOOL_MODE = "simple";
+              OPENZIM_MCP_HOST = "0.0.0.0";
               PORT = 8000;
             };
             extraPodmanArgs = [
