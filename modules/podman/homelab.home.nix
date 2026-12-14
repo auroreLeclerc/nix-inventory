@@ -806,5 +806,41 @@ in
           };
         };
     };
+    systemd.user = {
+      timers = {
+        healthcheck = {
+          Unit.Description = "healthchecks.io";
+          Install.WantedBy = [ "timers.target" ];
+          Timer = {
+            OnCalendar = "hourly";
+            Persistent = true;
+            Unit = "healthcheck.service";
+          };
+        };
+        healthcheck_minecraft = {
+          Unit.Description = "healthchecks.io minecraft";
+          Install.WantedBy = [ "timers.target" ];
+          Timer = {
+            OnCalendar = "hourly";
+            Persistent = true;
+            Unit = "healthcheck_minecraft.service";
+          };
+        };
+      };
+      services = {
+        healthcheck = {
+          Service = {
+            Type = "oneshot";
+            ExecStart = "curl -fsS -m 10 --retry 5 -o /dev/null https://hc-ping.com/${secrets.hcping}";
+          };
+        };
+        healthcheck_minecraft = {
+          Service = {
+            Type = "oneshot";
+            ExecStart = "podman inspect --format='{{.State.Health.Status}}' minecraft-server 2>/dev/null && curl -fsS -m 10 --retry 5 -o /dev/null https://hc-ping.com/${secrets.hcping_minecraft}";
+          };
+        };
+      };
+    };
   };
 }

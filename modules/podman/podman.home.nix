@@ -83,13 +83,8 @@
           Description = "Podman auto prune after update";
           After = [ "podman-auto-update.service" ];
         };
-        Install = {
-          WantedBy = [ "podman-auto-update.service" ];
-        };
-        Service = {
-          Type = "simple";
-          ExecStart = "${pkgs.podman} image prune -a -f";
-        };
+        Install.WantedBy = [ "podman-auto-update.service" ];
+        Service.ExecStart = "${pkgs.podman} image prune -a -f";
       };
     };
 }

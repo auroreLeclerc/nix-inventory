@@ -60,17 +60,6 @@ in
         PermitRootLogin = "no";
       };
     };
-    cron = {
-      enable = true;
-      systemCronJobs =
-        let
-          secrets = config.secrets.values;
-        in
-        [
-          "0 * * * * curl -fsS -m 10 --retry 5 -o /dev/null https://hc-ping.com/${secrets.hcping}"
-          "0 * * * * podman inspect --format='{{.State.Health.Status}}' minecraft-server 2>/dev/null && curl -fsS -m 10 --retry 5 -o /dev/null https://hc-ping.com/${secrets.hcping_minecraft}"
-        ];
-    };
   };
 
   nix.gc = {
