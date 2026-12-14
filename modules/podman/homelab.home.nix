@@ -737,7 +737,7 @@ in
             environment = {
               OPENZIM_MCP_AUTH_TOKEN = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
               OPENZIM_MCP_CORS_ORIGINS = "[ \"openzim.${secrets.dns}\" ]";
-              OPENZIM_MCP_ALLOWED_HOSTS = "[ \"https://llama-cpp.${secrets.dns}\", \"https://homer.${secrets.dns}\" ]";
+              OPENZIM_MCP_ALLOWED_HOSTS = "[ \"https://llama-cpp.${secrets.dns}\", \"http://llama-cpp\", \"https://homer.${secrets.dns}\", \"http://homer\" ]";
               OPENZIM_MCP_CACHE__PERSISTENCE_ENABLED = true;
               OPENZIM_MCP_CACHE__PERSISTENCE_PATH = "/home/appuser/.cache/openzim-mcp/cache.json";
               OPENZIM_MCP_TRANSPORT = "http";
