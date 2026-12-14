@@ -831,13 +831,13 @@ in
         healthcheck = {
           Service = {
             Type = "oneshot";
-            ExecStart = "${pkgs.curl}/bin/curl -fsS -m 10 --retry 5 -o /dev/null https://hc-ping.com/${secrets.hcping}";
+            ExecStart = "${pkgs.curl}/bin/curl -fsS -m 10 --retry 5 -o /dev/null 'https://hc-ping.com/${secrets.hcping}'";
           };
         };
         healthcheck_minecraft = {
           Service = {
             Type = "oneshot";
-            ExecStart = "'${pkgs.podman}/bin/podman healthcheck run minecraft-server && ${pkgs.curl}/bin/curl -fsS -m 10 --retry 5 -o /dev/null https://hc-ping.com/${secrets.hcping_minecraft}'";
+            ExecStart = "/etc/profiles/per-user/dawn/bin/podman healthcheck run minecraft-server && ${pkgs.curl}/bin/curl -fsS -m 10 --retry 5 -o /dev/null 'https://hc-ping.com/${secrets.hcping_minecraft}'";
           };
         };
       };
