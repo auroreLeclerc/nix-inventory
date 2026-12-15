@@ -2,6 +2,7 @@
   pkgs,
   lib,
   isDarwin,
+  isLinux,
   config,
   ...
 }:
@@ -95,26 +96,29 @@
     icons.enable = false;
   };
   home = {
-    packages = with pkgs; [
-      nodejs
-      electron
-      nixfmt
-      nixd
-      statix
-      deadnix
-      typescript
-      python3
-      sops
-      jdk
-      shellcheck
-      go
-      gcc
-      gopls
-      delve
-      pre-commit
-      android-tools
-      plantuml
-    ];
+    packages =
+      with pkgs;
+      [
+        nixfmt
+        nixd
+        statix
+        deadnix
+        sops
+        shellcheck
+        pre-commit
+        android-tools
+        plantuml
+      ]
+      ++ lib.optionals isLinux [
+        go
+        gcc
+        gopls
+        delve
+        python3
+        nodejs
+        electron
+        typescript
+      ];
     file = {
       css = {
         source = builtins.fetchurl {
