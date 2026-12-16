@@ -44,15 +44,15 @@
       flake = false;
     };
     ryubing-canary-src = {
-      url = "git+https://git.ryujinx.app/projects/Ryubing.git?ref=refs/heads/master&shallow=1";
+      url = "git+https://git.ryujinx.app/projects/Ryubing.git?ref=refs/tags/1.4.0&allRefs=1";
       flake = false;
     };
     eglantine-src = {
-      url = "github:Djihads80/Eglantine/nx2";
+      url = "github:Eglantine-Community/Eglantine/v1.0.1";
       flake = false;
     };
     lichii-src = {
-      url = "github:zortos293/Lichii/nx2";
+      url = "github:zortos293/Lichii/nightly";
       flake = false;
     };
   };

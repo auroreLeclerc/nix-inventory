@@ -671,7 +671,7 @@ in
             image = "ghcr.io/ggml-org/llama.cpp:server-vulkan";
             devices = [ "/dev/dri:/dev/dri" ];
             environment = {
-              LLAMA_ARG_HF_REPO = "LiquidAI/LFM3-1.7B-GGUF:Q4_0";
+              LLAMA_ARG_HF_REPO = "LiquidAI/LFM3-1.7B-GGUF:Q6_K";
               LLAMA_API_KEY = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
               LLAMA_ARG_CPU_MOE = true;
               LLAMA_ARG_CACHE_TYPE_K = "q8_0";
@@ -697,38 +697,18 @@ in
             image = "ghcr.io/kiwix/kiwix-serve:latest";
             userNS = "keep-id:uid=1001,gid=1001";
             volumes = [ "/run/media/dawn/cubus/kiwix:/data" ];
-            environment = {
-              DOWNLOAD = "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_man_2026-10.zim";
-              # DOWNLOAD = [
-              #   "https://lb.download.kiwix.org/zim/other/pokepedia_fr_all_nopic_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_nix_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/other/archlinux_en_all_maxi_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/zimit/developer.mozilla.org_en_all_2026-11.zim"
-              #   "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_man_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_chemistry_nopic_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_computer_nopic_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_history_nopic_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_mathematics_nopic_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_medicine_nopic_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_molcell_nopic_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_physics_nopic_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_sociology_nopic_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_physics_nopic_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_nopic_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_mathematics_nopic_2026-09.zim"
-              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_history_nopic_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_computer_nopic_2026-09.zim"
-              #   "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_chemistry_nopic_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_zsh_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_svg_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_markdown_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/other/lgbtqia.wiki_en_all_maxi_2026-10.zim"
-              #   "https://lb.download.kiwix.org/zim/wikiquote/wikiquote_fr_all_nopic_2026-11.zim"
-              #   "https://lb.download.kiwix.org/zim/wikiquote/wikiquote_en_all_nopic_2026-10.zim"
-              # ];
-              PORT = 8080;
-            };
+            environment.PORT = 8080;
             extraPodmanArgs = [ "--health-cmd 'wget -q --spider http://127.0.0.1:8080/ || exit 1'" ];
+            network = [ "admin" ];
+            autoUpdate = "registry";
+          };
+          zim-library-manager = {
+            image = "ghcr.io/w3cj/zim-library-manager:latest";
+            environment.PORT = 3000;
+            volumes = [
+              "/run/media/dawn/cubus/kiwix:/app/zim-files"
+              "/run/media/dawn/cubus/zim-library-manager:/app/data"
+            ];
             network = [ "admin" ];
             autoUpdate = "registry";
           };
@@ -745,7 +725,7 @@ in
               OPENZIM_MCP_CACHE__PERSISTENCE_ENABLED = true;
               OPENZIM_MCP_CACHE__PERSISTENCE_PATH = "/home/appuser/.cache/openzim-mcp/cache.json";
               OPENZIM_MCP_TRANSPORT = "http";
-              OPENZIM_MCP_TOOL_MODE = "simple";
+              # OPENZIM_MCP_TOOL_MODE = "simple";
               OPENZIM_MCP_HOST = "0.0.0.0";
               PORT = 8000;
             };
@@ -812,7 +792,7 @@ in
           Unit.Description = "healthchecks.io";
           Install.WantedBy = [ "timers.target" ];
           Timer = {
-            OnCalendar = "hourly";
+            OnCalendar = "*:0/15";
             Persistent = true;
             Unit = "healthcheck.service";
           };
@@ -821,7 +801,7 @@ in
           Unit.Description = "healthchecks.io minecraft";
           Install.WantedBy = [ "timers.target" ];
           Timer = {
-            OnCalendar = "hourly";
+            OnCalendar = "*:0/15";
             Persistent = true;
             Unit = "healthcheck_minecraft.service";
           };

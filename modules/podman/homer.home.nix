@@ -101,6 +101,7 @@ in
                         llama-cpp = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/llama-cpp.svg";
                         traefik-friends = exceptions.traefik;
                         openzim = "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/mcp.svg";
+                        zim-library-manager = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/kiwix.svg";
                       };
                     in
                     if (builtins.hasAttr name exceptions) then
