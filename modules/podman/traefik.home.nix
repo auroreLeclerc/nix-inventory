@@ -202,7 +202,7 @@ in
         autoUpdate = "registry";
       };
       error-pages = {
-        image = "ghcr.io/tarampampam/error-pages:4";
+        image = "ghcr.io/tarampampam/error-pages:latest";
         environment = {
           PORT = lib.mkIf debug 8080;
           TEMPLATE_NAME = "connection";

@@ -189,6 +189,7 @@ in
                 widgets.llmfit
                 widgets.kiwix
                 widgets.openzim
+                widgets.zim-library-manager
               ];
             }
           ];

@@ -516,14 +516,10 @@ in
             network = [ "admin" ];
             autoUpdate = "registry";
           };
-          redis = {
-            image = "docker.io/library/redis:latest";
-            userNS = "keep-id:uid=999,gid=999";
-            volumes = [ "/run/media/dawn/cubus/redis:/data" ];
-            environment = {
-              ALLOW_EMPTY_PASSWORD = "yes";
-            };
-            extraPodmanArgs = [ "--health-cmd 'redis-cli ping '" ];
+          broker = {
+            image = "docker.io/valkey/valkey:9-alpine";
+            volumes = [ "/run/media/dawn/cubus/broker:/data" ];
+            # extraPodmanArgs = [ "--health-cmd 'redis-cli ping'" ];
             network = [ "admin" ];
             autoUpdate = "registry";
           };
@@ -544,7 +540,7 @@ in
               PAPERLESS_OCR_LANGUAGE = "fra";
               PAPERLESS_APP_TITLE = "Sans-papier";
               PAPERLESS_URL = "https://paperless.${secrets.dns}";
-              PAPERLESS_REDIS = "redis://redis:6379";
+              PAPERLESS_REDIS = "redis://broker:6379";
               PAPERLESS_DBHOST = "postgres";
               PAPERLESS_DBUSER = "postgres";
               PAPERLESS_DBPASS = "postgres";
@@ -698,7 +694,7 @@ in
             userNS = "keep-id:uid=1001,gid=1001";
             volumes = [ "/run/media/dawn/cubus/kiwix:/data" ];
             environment.PORT = 8080;
-            extraPodmanArgs = [ "--health-cmd 'wget -q --spider http://127.0.0.1:8080/ || exit 1'" ];
+            extraPodmanArgs = [ "*.zim --health-cmd 'wget -q --spider http://127.0.0.1:8080/ || exit 1'" ];
             network = [ "admin" ];
             autoUpdate = "registry";
           };
@@ -725,7 +721,6 @@ in
               OPENZIM_MCP_CACHE__PERSISTENCE_ENABLED = true;
               OPENZIM_MCP_CACHE__PERSISTENCE_PATH = "/home/appuser/.cache/openzim-mcp/cache.json";
               OPENZIM_MCP_TRANSPORT = "http";
-              # OPENZIM_MCP_TOOL_MODE = "simple";
               OPENZIM_MCP_HOST = "0.0.0.0";
               PORT = 8000;
             };
