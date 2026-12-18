@@ -72,7 +72,7 @@
         builds = {
           postgres = {
             file = builtins.toFile "PostgresContainerfile" ''
-              FROM docker.io/postgres/postgres:18-alpine
+              FROM docker.io/library/postgres:18-alpine
               COPY ${baseNameOf (builtins.toFile "init-db.sql" (builtins.readFile ./init-db.sql))} /docker-entrypoint-initdb.d/
             '';
           };
