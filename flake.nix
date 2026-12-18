@@ -44,7 +44,7 @@
       flake = false;
     };
     ryubing-canary-src = {
-      url = "git+https://git.ryujinx.app/projects/Ryubing.git?ref=refs/tags/1.4.0&allRefs=1";
+      url = "git+https://git.ryujinx.app/projects/Ryubing.git?ref=refs/tags/1.4.0&rev=a2b812725bc48c27f7bab7cf45b3c41a127f1019";
       flake = false;
     };
     eglantine-src = {

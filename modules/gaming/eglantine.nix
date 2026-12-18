@@ -35,6 +35,18 @@ let
     tag = "v0.8.3";
     hash = "sha256-h6kohM+NxvQ89R9NEXZcYBG2wPOuB4mcyPfofKrx9wQ=";
   };
+  xzSrc = pkgs.fetchFromGitHub {
+    owner = "tukaani-project";
+    repo = "xz";
+    tag = "v5.8.5";
+    hash = "sha256-U9Myb4COYBFEGyBrJcl7OG6PA7keKi+5kFFKr9vIb8U=";
+  };
+  libarchiveSrc = pkgs.fetchFromGitHub {
+    owner = "libarchive";
+    repo = "libarchive";
+    tag = "v3.8.11";
+    hash = "sha256-jkcTcc5w2mENlQIjgpcM1fJ7r9yGEJY7X6129nVuypQ=";
+  };
 in
 eden.overrideAttrs (
   _: oldAttrs: {
@@ -57,6 +69,13 @@ eden.overrideAttrs (
       (lib.cmakeFeature "reshade_CUSTOM_DIR" "${reshadeSrc}")
       (lib.cmakeBool "xxhash_FORCE_BUNDLED" true)
       (lib.cmakeFeature "xxhash_CUSTOM_DIR" "${xxhashSrc}")
+      (lib.cmakeBool "CPMUTIL_FORCE_SYSTEM" true)
+      (lib.cmakeBool "xz_FORCE_BUNDLED" true)
+      (lib.cmakeFeature "xz_CUSTOM_DIR" "${xzSrc}")
+      (lib.cmakeBool "libarchive_FORCE_BUNDLED" true)
+      (lib.cmakeFeature "libarchive_CUSTOM_DIR" "${libarchiveSrc}")
+      (lib.cmakeBool "LibArchive_FORCE_BUNDLED" true)
+      (lib.cmakeFeature "LibArchive_CUSTOM_DIR" "${libarchiveSrc}")
     ];
 
     patches = [ ];
