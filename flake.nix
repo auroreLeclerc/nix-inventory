@@ -1,7 +1,7 @@
 {
   description = "nix-inventory";
   inputs = {
-    oldpkgs.url = "https://channels.nixos.org/nixos-25.05/nixexprs.tar.xz";
+    # oldpkgs.url = "https://channels.nixos.org/nixos-25.05/nixexprs.tar.xz";
     nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
     newpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     darwinpkgs.url = "https://channels.nixos.org/nixpkgs-26.05-darwin/nixexprs.tar.zst";
@@ -59,7 +59,7 @@
   outputs =
     {
       nixpkgs,
-      oldpkgs,
+      # oldpkgs,
       newpkgs,
       ...
     }@inputs:
@@ -99,9 +99,9 @@
               isDarwin
               isLive
               ;
-            oldpkgs = import oldpkgs {
-              inherit system;
-            };
+            # oldpkgs = import oldpkgs {
+            #   inherit system;
+            # };
             newpkgs = import newpkgs {
               inherit system;
             };

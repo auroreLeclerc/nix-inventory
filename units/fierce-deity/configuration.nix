@@ -3,8 +3,8 @@
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 {
   inputs,
-  pkgs,
-  oldpkgs,
+  # pkgs,
+  # oldpkgs,
   ...
 }:
 {
@@ -34,16 +34,16 @@
       hostId = "007f0200";
       hostName = "fierce-deity";
     };
-    hardware.graphics.extraPackages = [ oldpkgs.amdvlk ];
-    hardware.graphics.extraPackages32 = [ oldpkgs.driversi686Linux.amdvlk ];
-    environment.systemPackages = [
-      pkgs.writeShellScriptBin
-      "amdvlk-run"
-      ''
-        export VK_DRIVER_FILES="${oldpkgs.amdvlk}/share/vulkan/icd.d/amd_icd64.json:${oldpkgs.driversi686Linux.amdvlk}/share/vulkan/icd.d/amd_icd32.json"
-        exec "$@"
-      ''
-    ];
+    # hardware.graphics.extraPackages = [ oldpkgs.amdvlk ];
+    # hardware.graphics.extraPackages32 = [ oldpkgs.driversi686Linux.amdvlk ];
+    # environment.systemPackages = [
+    #   pkgs.writeShellScriptBin
+    #   "amdvlk-run"
+    #   ''
+    #     export VK_DRIVER_FILES="${oldpkgs.amdvlk}/share/vulkan/icd.d/amd_icd64.json:${oldpkgs.driversi686Linux.amdvlk}/share/vulkan/icd.d/amd_icd32.json"
+    #     exec "$@"
+    #   ''
+    # ];
     # This value determines the NixOS release from which the default
     # settings for stateful data, like file locations and database versions
     # on your system were taken. It‘s perfectly fine and recommended to leave
