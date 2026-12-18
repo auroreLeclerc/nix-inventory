@@ -519,7 +519,7 @@ in
           broker = {
             image = "docker.io/valkey/valkey:9-alpine";
             volumes = [ "/run/media/dawn/cubus/broker:/data" ];
-            # extraPodmanArgs = [ "--health-cmd 'redis-cli ping'" ];
+            extraPodmanArgs = [ "--health-cmd 'redis-cli ping'" ];
             network = [ "admin" ];
             autoUpdate = "registry";
           };
@@ -694,7 +694,8 @@ in
             userNS = "keep-id:uid=1001,gid=1001";
             volumes = [ "/run/media/dawn/cubus/kiwix:/data" ];
             environment.PORT = 8080;
-            extraPodmanArgs = [ "*.zim --health-cmd 'wget -q --spider http://127.0.0.1:8080/ || exit 1'" ];
+            extraPodmanArgs = [ "--health-cmd 'wget -q --spider http://127.0.0.1:8080/ || exit 1'" ];
+            exec = "*.zim";
             network = [ "admin" ];
             autoUpdate = "registry";
           };
