@@ -685,9 +685,9 @@ in
             environment = {
               LLAMA_ARG_HF_REPO = "unsloth/gemma-4-26B-A4B-it-qat-GGUF:UD-Q4_K_XL";
               LLAMA_API_KEY = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
-              LLAMA_ARG_CACHE_TYPE_K = "q8_0";
-              LLAMA_ARG_CACHE_TYPE_V = "q4_0";
-              LLAMA_ARG_FLASH_ATTN = "on";
+              LLAMA_ARG_CTX_SIZE = "32768";
+              LLAMA_ARG_REASONING = "off";
+              LLAMA_ARG_LOAD_MODE = "none";
               LLAMA_ARG_MMPROJ_OFFLOAD = false;
               LLAMA_ARG_N_PARALLEL = 1;
               LLAMA_ARG_LOG_VERBOSITY = 4;
