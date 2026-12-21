@@ -204,6 +204,18 @@ in
             ];
             autoUpdate = "registry";
           };
+          prometheus-wireguard-exporter = {
+            image = "docker.io/mindflavor/prometheus-wireguard-exporter:latest";
+            environment = {
+              PORT = 9586;
+              PROMETHEUS_WIREGUARD_EXPORTER_ADDRESS = "172.18.0.252";
+              PROMETHEUS_WIREGUARD_EXPORTER_PORT = 51820;
+              PROMETHEUS_WIREGUARD_EXPORTER_EXPORT_REMOTE_IP_AND_PORT_ENABLED = true;
+            };
+            addCapabilities = [ "NET_ADMIN" ];
+            network = [ "admin" ];
+            autoUpdate = "registry";
+          };
           transmission = {
             image = "lscr.io/linuxserver/transmission:latest";
             environment = {
@@ -552,7 +564,10 @@ in
           it-tools = {
             image = "docker.io/corentinth/it-tools:latest";
             environment.PORT = 80;
-            network = [ "admin" ];
+            network = [
+              "admin"
+              "friends"
+            ];
             autoUpdate = "registry";
           };
           fileflows = {
@@ -667,13 +682,13 @@ in
             image = "ghcr.io/ggml-org/llama.cpp:server-vulkan";
             devices = [ "/dev/dri:/dev/dri" ];
             environment = {
-              LLAMA_ARG_HF_REPO = "LiquidAI/LFM3-1.7B-GGUF:Q6_K";
+              LLAMA_ARG_HF_REPO = "LISNlab/Triolet-1.7B:Q2_0";
               LLAMA_API_KEY = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
-              LLAMA_ARG_CPU_MOE = true;
-              LLAMA_ARG_CACHE_TYPE_K = "q8_0";
-              LLAMA_ARG_CACHE_TYPE_V = "q4_0";
-              LLAMA_ARG_FLASH_ATTN = "on";
-              LLAMA_ARG_MMPROJ_OFFLOAD = false;
+              # LLAMA_ARG_CPU_MOE = true;
+              # LLAMA_ARG_CACHE_TYPE_K = "q8_0";
+              # LLAMA_ARG_CACHE_TYPE_V = "q4_0";
+              # LLAMA_ARG_FLASH_ATTN = "on";
+              # LLAMA_ARG_MMPROJ_OFFLOAD = false;
               LLAMA_ARG_N_PARALLEL = 1;
               LLAMA_ARG_LOG_VERBOSITY = 4;
               LLAMA_ARG_LOG_TIMESTAMPS = false;

@@ -143,7 +143,7 @@ in
             }
             {
               name = "Multimédia";
-              icon = "fa-solid nf-md-movie";
+              icon = "fa-solid fa-film";
               items = [
                 widgets.jellyfin
                 widgets.jellyfin-friends
@@ -159,6 +159,7 @@ in
                 widgets.pi-hole
                 widgets.it-tools
                 # widgets.flaresolverr
+                widgets.prometheus-wireguard-exporter
               ];
             }
             {
@@ -183,7 +184,7 @@ in
             }
             {
               name = "AI";
-              icon = "fa-solid nf-md-robot_confused";
+              icon = "fa-solid fa-robot";
               items = [
                 widgets.llama-cpp
                 widgets.llmfit
