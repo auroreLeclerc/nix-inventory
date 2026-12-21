@@ -683,7 +683,7 @@ in
             image = "ghcr.io/ggml-org/llama.cpp:server-vulkan";
             devices = [ "/dev/dri:/dev/dri" ];
             environment = {
-              LLAMA_ARG_HF_REPO = "LiquidAI/LFM2.5-24B-A2B-GGUF:Q5_K_M";
+              LLAMA_ARG_HF_REPO = "LiquidAI/LFM3-1.7B-GGUF:Q8_0";
               LLAMA_API_KEY = "b74d77c8-7e10-4c56-9882-66e8875c2c19";
               LLAMA_ARG_CACHE_TYPE_K = "q8_0";
               LLAMA_ARG_CACHE_TYPE_V = "q4_0";
