@@ -15,17 +15,6 @@
           in
           [
             {
-              name = "org.kde.plasma.wacomtablet";
-              position = {
-                horizontal = 50;
-                vertical = screenWidth - 400 - 50;
-              };
-              size = {
-                height = 200;
-                width = 400;
-              };
-            }
-            {
               digitalClock = {
                 date.format = "longDate";
                 position = {
@@ -273,7 +262,6 @@
           foldersorter
         ]
         ++ (with pkgs.kdePackages; [
-          wacomtablet
           discover
           ghostwriter
           isoimagewriter

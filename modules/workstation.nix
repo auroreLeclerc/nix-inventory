@@ -13,7 +13,7 @@
       ])
       ++ (with pkgs; [
         blender
-        libreoffice-qt6-fresh
+        libreoffice-qt
         hunspell
         hunspellDicts.fr-moderne
         hunspellDicts.en-gb-large

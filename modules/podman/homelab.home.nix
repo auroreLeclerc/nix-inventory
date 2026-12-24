@@ -415,7 +415,6 @@ in
           };
           reactive-resume = {
             image = "docker.io/amruthpillai/reactive-resume:v5";
-            userNS = "keep-id:uid=999,gid=999";
             environment = {
               PORT = 3000;
               inherit (lsio) TZ;
@@ -532,7 +531,7 @@ in
           broker = {
             image = "docker.io/valkey/valkey:9-alpine";
             volumes = [ "/run/media/dawn/cubus/broker:/data" ];
-            extraPodmanArgs = [ "--health-cmd 'redis-cli ping'" ];
+            extraPodmanArgs = [ "--health-cmd 'valkey-cli ping'" ];
             network = [ "admin" ];
             autoUpdate = "registry";
           };
@@ -648,7 +647,6 @@ in
           };
           influxdb = {
             image = "docker.io/library/influxdb:2";
-            userNS = "keep-id:uid=999,gid=999";
             volumes = [ "/run/media/dawn/cubus/influxdb:/var/lib/influxdb2" ];
             network = [ "admin" ];
             autoUpdate = "registry";

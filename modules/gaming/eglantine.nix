@@ -47,6 +47,12 @@ let
     tag = "v3.8.11";
     hash = "sha256-jkcTcc5w2mENlQIjgpcM1fJ7r9yGEJY7X6129nVuypQ=";
   };
+  httplibSrc = pkgs.fetchFromGitHub {
+    owner = "yhirose";
+    repo = "cpp-httplib";
+    tag = "v0.46.0";
+    hash = "sha256-Vzr51oo344jFNwmqdtLWxClJpuCTzmnMqXyLCz8UZj4=";
+  };
 in
 eden.overrideAttrs (
   _: oldAttrs: {
@@ -76,6 +82,8 @@ eden.overrideAttrs (
       (lib.cmakeFeature "libarchive_CUSTOM_DIR" "${libarchiveSrc}")
       (lib.cmakeBool "LibArchive_FORCE_BUNDLED" true)
       (lib.cmakeFeature "LibArchive_CUSTOM_DIR" "${libarchiveSrc}")
+      (lib.cmakeBool "httplib_FORCE_BUNDLED" true)
+      (lib.cmakeFeature "httplib_CUSTOM_DIR" "${httplibSrc}")
     ];
 
     patches = [ ];
