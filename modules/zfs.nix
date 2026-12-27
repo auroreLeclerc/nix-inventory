@@ -12,8 +12,8 @@
       extraPools =
         {
           bellum = [
-            # "cubus"
-            # "bellum"
+            "cubus"
+            "bellum"
           ];
           fierce-deity = [ "odolwa" ];
         }
