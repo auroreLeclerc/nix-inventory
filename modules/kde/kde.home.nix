@@ -250,12 +250,15 @@ in
           target = ".config/autostart/org.kde.yakuake.desktop";
         };
         apply-icc = {
-          source = builtins.toFile "icc.desktop" ''
-            [Desktop Entry]
-            Type=Application
-            Name=Apply ICC profile
-            Exec=apply-icc
-          '';
+          source = "${
+            pkgs.makeDesktopItem {
+              name = "applyicc";
+              exec = "apply-icc";
+              icon = "cs-screen";
+              desktopName = "Apply ICC profile";
+              categories = [ "Development" ];
+            }
+          }/share/applications/applyicc.desktop";
           target = ".config/autostart/apply-icc.desktop";
         };
       };

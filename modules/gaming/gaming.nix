@@ -28,8 +28,9 @@
         azahar
         ppsspp
         (import bizhawk {
-          system = pkgs.stdenv.hostPlatform.system;
-        }).emuhawk-2_10-bin
+          inherit pkgs;
+          dotnet-sdk_5 = null;
+        }).emuhawk-latest-bin
         itch
         xrgears
         archipelago
@@ -40,7 +41,7 @@
         mesa-demos
         # dusklight
         # shipwright
-        (pkgs.callPackage ./ryubing-canary.nix { ryubingCanarySrc = inputs.ryubing-canary-src; })
+        newpkgs.ryubing
         (newpkgs.callPackage ./eglantine.nix {
           eglantineSrc = inputs.eglantine-src;
         })
@@ -58,7 +59,42 @@
 
   specialisation."ValveSoftware Gamescope".configuration =
     let
-      inherit (inputs.jovian-nixos.legacyPackages.${pkgs.stdenv.hostPlatform.system}) decky-loader;
+      decky-src = pkgs.fetchFromGitHub {
+        owner = "SteamDeckHomebrew";
+        repo = "decky-loader";
+        tag = "v4.0.0";
+        hash = "sha256-zsEwAj44ZZSJRuge2xCBYXE5By24YdNJBl2KBSU4UTA=";
+      };
+      python = pkgs.python3;
+      project = inputs.pyproject-nix.lib.project.loadPoetryPyproject {
+        projectRoot = decky-src + "/backend";
+      };
+      attrs = project.renderers.buildPythonPackage { inherit python; };
+      decky-loader = python.pkgs.buildPythonApplication (
+        finalAttrs:
+        attrs
+        // {
+          version = lib.removePrefix "v" finalAttrs.src.tag;
+          src = decky-src;
+
+          pnpmRoot = "frontend";
+          pnpmDeps = pkgs.fetchPnpmDeps {
+            inherit (finalAttrs) pname version src;
+            pnpm = pkgs.pnpm_11;
+            fetcherVersion = 5;
+            sourceRoot = "${finalAttrs.src.name}/frontend";
+            hash = "sha256-mpOWsdzrInLqJH/N4WjKBgS4PKLDLR+/EzifKmO/OwM=";
+          };
+
+          nativeBuildInputs = with pkgs; [
+            nodejs
+            pnpm_11
+            pnpmConfigHook
+          ];
+          preBuild = "cd frontend && pnpm build && cd ../backend";
+          pythonRelaxDeps = true;
+        }
+      );
     in
     {
       boot.kernelPackages = pkgs.linuxPackages_xanmod;
@@ -105,7 +141,7 @@
       programs = {
         gamescope = {
           enable = true;
-          capSysNice = false; # https://github.com/NixOS/nixpkgs/issues/523427
+          capSysNice = true; # solved ? https://github.com/NixOS/nixpkgs/issues/523427
           # enableWsi = true; # HDR
         };
         steam.gamescopeSession.enable = true;

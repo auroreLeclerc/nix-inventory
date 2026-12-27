@@ -34,11 +34,15 @@ in
           "nixos-test"
           "apple-virt"
         ];
+        deprecated-features = [ "broken-string-indentation" ]; # https://github.com/TASEmulators/BizHawk/blob/master/Dist/launch-scripts.nix
       };
       nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
     };
     nixpkgs = {
-      config.allowUnfree = true;
+      config = {
+        allowUnfree = true;
+        problems.handlers."gtk+".broken = "warn"; # https://github.com/TASEmulators/BizHawk/issues/4884
+      };
       overlays = [
         (final: _prev: {
           pnpm_10_29_2 = final.pnpm_10; # https://github.com/NixOS/nixpkgs/issues/536623
@@ -65,6 +69,7 @@ in
         htop
         jq
         fastfetch
+        uwufetch
         cowsay
         lolcat
         p7zip

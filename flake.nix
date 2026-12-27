@@ -30,29 +30,25 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    jovian-nixos = {
-      url = "github:Jovian-Experiments/Jovian-NixOS";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-flatpak.url = "github:gmodena/nix-flatpak/latest";
+    pyproject-nix = {
+      url = "github:pyproject-nix/pyproject.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     mrchromebox-scripts = {
       url = "github:MrChromebox/scripts";
       flake = false;
     };
-    ryubing-canary-src = {
-      url = "git+https://git.ryujinx.app/projects/Ryubing.git?ref=refs/tags/1.4.0&rev=a2b812725bc48c27f7bab7cf45b3c41a127f1019";
-      flake = false;
-    };
     eglantine-src = {
-      url = "github:Eglantine-Community/Eglantine/v1.0.1";
+      url = "github:Eglantine-Community/Eglantine/v1.1.0";
       flake = false;
     };
     lichii-src = {
-      url = "github:zortos293/Lichii/nightly";
+      url = "github:zortos293/Lichii/nightly-2026-12-25";
       flake = false;
     };
   };

@@ -1,5 +1,6 @@
 {
   pkgs,
+  newpkgs,
   ...
 }:
 {
@@ -272,7 +273,7 @@
           kteatime
           kweather
           ktimer
-          koi
+          newpkgs.kdePackages.koi
           dolphin-plugins
         ])
         ++ (with pkgs; [

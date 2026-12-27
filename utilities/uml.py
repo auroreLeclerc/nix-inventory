@@ -48,7 +48,7 @@ class UML():
 
     @property
     def __logger(self):
-        logging.basicConfig(level=logging.WARNING)
+        logging.basicConfig(level=logging.INFO)
         return logging.getLogger(self.__class__.__name__)
 
     def __get_modules(self, component_path: Path):
@@ -65,9 +65,9 @@ class UML():
                         for unit in Path(component_path.parent/"units").iterdir():
                             modules.append(unit/"configuration.nix")
                     elif "${unit}" in str(module_path) or "${name}" in str(module_path):
-                        self.__logger.info(module_path)
+                        self.__logger.debug(module_path.resolve())
                     else:
-                        self.__logger.error(module_path)
+                        self.__logger.warning("Orphan : %s", module_path.resolve())
         return modules
 
     @staticmethod
@@ -83,9 +83,8 @@ class UML():
         modules: dict[Path, list[Path]] = {}
         with open(self.__DIR_PATH/".."/".gitignore", "r", encoding="utf-8") as gitignore:
             ignores = gitignore.read().split()
-            ignores.extend(["units", "utilities", ".puml", ".svg", ".md", "LICENSE", ".shellcheckrc", ".pre-commit-config.yaml", ".git", "/nix/store/"])
+            ignores.extend(["units", "utilities", ".puml", ".svg", ".md", "LICENSE", ".shellcheckrc", ".pre-commit-config.yaml", ".git", "/nix/store/", ".claude"])
             for module in reading_dir.iterdir():
-                self.__logger.info(module.resolve())
                 if not any(ignore in str(module.resolve()) for ignore in ignores):
                     if module.is_file():
                         elm: PumlElement
@@ -109,7 +108,7 @@ class UML():
                     else:
                         raise FileExistsError(module.name)
                 else:
-                    self.__logger.debug(module)
+                    self.__logger.info( "Ignoring : %s", module.resolve())
         return modules
 
     def __discover_flakes(

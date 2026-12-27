@@ -120,7 +120,7 @@ in
                       let
                         cmd =
                           let
-                            regex = str: builtins.match "--health-cmd.*127\.0\.0\.1:[0-9]+(/[[:alnum:]/]*).*" str;
+                            regex = str: builtins.match ''--health-cmd.*127\.0\.0\.1:[0-9]+(/[[:alnum:]/]*).*'' str;
                           in
                           toString (
                             regex (toString (builtins.filter (item: (regex item != null)) container.extraPodmanArgs))
