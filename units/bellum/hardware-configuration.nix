@@ -24,7 +24,10 @@
     };
     kernelModules = [ ];
     extraModulePackages = [ ];
-    kernelParams = [ "memtest=17" ];
+    kernelParams = [
+      "memtest=17"
+      "memmap=4K$0xafcf000"
+    ];
   };
 
   fileSystems = {
