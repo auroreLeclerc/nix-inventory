@@ -135,6 +135,7 @@ in
                 widgets.sonarr
                 widgets.radarr
                 widgets.bazarr
+                widgets.seer
                 widgets.fileflows
                 widgets.yubal
                 widgets.prowlarr

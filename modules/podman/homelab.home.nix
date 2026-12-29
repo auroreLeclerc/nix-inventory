@@ -349,6 +349,22 @@ in
             ];
             autoUpdate = "registry";
           };
+          seer = {
+            image = "ghcr.io/seerr-team/seerr:latest";
+            environment.PORT = 5055 // lsio;
+            extraPodmanArgs = [
+              "--health-cmd 'wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/settings/public || exit 1'"
+              "--health-start-period 20s"
+              "--health-timeout 3s"
+              "--health-interval 15s"
+              "--health-retries 3"
+            ];
+            network = [
+              "admin"
+              "friends"
+            ];
+            autoUpdate = "registry";
+          };
           lidarr = {
             image = "lscr.io/linuxserver/lidarr:nightly";
             environment = {
