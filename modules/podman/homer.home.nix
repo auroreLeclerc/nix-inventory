@@ -135,7 +135,7 @@ in
                 widgets.sonarr
                 widgets.radarr
                 widgets.bazarr
-                widgets.seer
+                widgets.jellyseerr
                 widgets.fileflows
                 widgets.yubal
                 widgets.prowlarr
@@ -167,9 +167,9 @@ in
               name = "Documents";
               icon = "fa-solid fa-briefcase";
               items = [
-                widgets.paperless
-                widgets.photoprism
-                widgets.nextcloud
+                # widgets.paperless
+                # widgets.photoprism
+                # widgets.nextcloud
                 widgets.vaultwarden
               ];
             }
@@ -187,10 +187,10 @@ in
               name = "AI";
               icon = "fa-solid fa-robot";
               items = [
-                widgets.llama-cpp
+                # widgets.llama-cpp
                 widgets.llmfit
                 widgets.kiwix
-                widgets.openzim
+                # widgets.openzim
                 widgets.zim-library-manager
               ];
             }

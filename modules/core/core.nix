@@ -23,7 +23,7 @@ in
   config = {
     time.timeZone = "Europe/Paris";
     nix = {
-      package = pkgs.lixPackageSets.stable.lix;
+      package = pkgs.lixPackageSets.latest.lix;
       settings = {
         auto-optimise-store = true;
         experimental-features = [
@@ -44,9 +44,15 @@ in
         problems.handlers."gtk+".broken = "warn"; # https://github.com/TASEmulators/BizHawk/issues/4884
       };
       overlays = [
-        (final: _prev: {
+        (final: prev: {
           pnpm_10_29_2 = final.pnpm_10; # https://github.com/NixOS/nixpkgs/issues/536623
           pnpm_9 = final.pnpm_10; # decky-loader use insecure
+          inherit (prev.lixPackageSets.latest)
+            nixpkgs-review
+            nix-eval-jobs
+            nix-fast-build
+            colmena
+            ;
         })
       ];
     };
