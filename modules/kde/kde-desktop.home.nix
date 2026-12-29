@@ -273,7 +273,6 @@
           kteatime
           kweather
           ktimer
-          newpkgs.kdePackages.koi
           dolphin-plugins
         ])
         ++ (with pkgs; [
@@ -281,19 +280,28 @@
           gnome-firmware
           vlc
           mission-center
+          newpkgs.kdePackages.koi
         ]);
         file = {
           koi = {
-            source = "${pkgs.kdePackages.koi}/share/applications/local.KoiDbusInterface.desktop";
+            source = "${newpkgs.kdePackages.koi}/share/applications/local.KoiDbusInterface.desktop";
             target = ".config/autostart/local.KoiDbusInterface.desktop";
           };
           kteatime = {
             source = "${pkgs.kdePackages.kteatime}/share/applications/org.kde.kteatime.desktop";
             target = ".config/autostart/org.kde.kteatime.desktop";
           };
-          foldersorter = {
-            source = "${downloadsort}/bin/downloadsort";
-            target = ".config/plasma-workspace/env/downloadsort.sh";
+          downloadsort = {
+            source = "${
+              pkgs.makeDesktopItem {
+                name = "downloadsort";
+                exec = "downloadsort";
+                icon = "application-x-partial-download";
+                desktopName = "Sorting Download Folder";
+                categories = [ "Development" ];
+              }
+            }/share/applications/downloadsort.desktop";
+            target = ".config/autostart/downloadsort.desktop";
           };
           photofiltre = {
             source = builtins.fetchurl {

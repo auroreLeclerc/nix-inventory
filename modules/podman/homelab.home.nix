@@ -415,6 +415,7 @@ in
           };
           reactive-resume = {
             image = "docker.io/amruthpillai/reactive-resume:v5";
+            user = "0:0";
             environment = {
               PORT = 3000;
               inherit (lsio) TZ;

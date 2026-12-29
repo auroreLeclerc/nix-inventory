@@ -4,6 +4,8 @@ if [[ $(uname -s) == "Linux" ]]; then
 	source /etc/os-release
 	if [[ $(date +%s) -gt $(date -d "$SUPPORT_END" +%s) ]]; then
 		cowsay -f dragon-and-cow "$PRETTY_NAME has reached EOL"
+	elif grep -qE '^EarlyMemtestBad:[[:space:]]*[1-9][0-9]*' /proc/meminfo; then
+		printf "Already excluded %s\nNew bad blocks : %s" "$(grep -o 'memmap=[^ ]*' /proc/cmdline)" "$(journalctl -k -b | grep 'bad mem addr')" | cowsay -f llama
 	else
 		echo "$NAME  $(nixos-version --json | jq -r '.nixosVersion') ${VERSION_CODENAME^} $(uname -a) !" | lolcat
 		echo

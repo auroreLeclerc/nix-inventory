@@ -259,7 +259,7 @@ in
               categories = [ "Development" ];
             }
           }/share/applications/applyicc.desktop";
-          target = ".config/autostart/apply-icc.desktop";
+          target = ".config/autostart/applyicc.desktop";
         };
       };
   };

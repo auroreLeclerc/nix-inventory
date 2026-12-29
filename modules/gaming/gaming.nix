@@ -30,7 +30,7 @@
         (import bizhawk {
           inherit pkgs;
           dotnet-sdk_5 = null;
-        }).emuhawk-latest-bin
+        }).emuhawk
         itch
         xrgears
         archipelago
