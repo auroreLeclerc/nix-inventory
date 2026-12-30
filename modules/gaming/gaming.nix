@@ -42,13 +42,13 @@
         # dusklight
         # shipwright
         newpkgs.ryubing
-        (newpkgs.callPackage ./eglantine.nix {
-          eglantineSrc = inputs.eglantine-src;
-        })
-        (newpkgs.callPackage ./eglantine.nix {
-          eglantineSrc = inputs.lichii-src;
-          name = "lichii";
-        })
+        # (newpkgs.callPackage ./eglantine.nix {
+        #   eglantineSrc = inputs.eglantine-src;
+        # })
+        # (newpkgs.callPackage ./eglantine.nix {
+        #   eglantineSrc = inputs.lichii-src;
+        #   name = "lichii";
+        # })
       ];
       pathsToLink = [
         "/share/xdg-desktop-portal"

@@ -116,6 +116,7 @@
                 backupFileExtension = "backup";
                 overwriteBackup = true;
                 sharedModules = [
+                  inputs.nix-index-database.homeModules.default
                   inputs.catppuccin.homeModules.catppuccin
                   ./modules/core/core.home.nix
                 ]

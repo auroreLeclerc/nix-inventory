@@ -13,6 +13,7 @@
       enable = false;
       flavor = "mocha";
       accent = "mauve";
+      cache.enable = true;
     };
     home = {
       stateVersion = lib.mkIf (!isDarwin) osConfig.system.stateVersion;

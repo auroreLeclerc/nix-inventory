@@ -21,6 +21,7 @@ in
     ./sops.nix
   ];
   config = {
+    catppuccin.cache.enable = true;
     time.timeZone = "Europe/Paris";
     nix = {
       package = pkgs.lixPackageSets.latest.lix;
@@ -35,6 +36,7 @@ in
           "apple-virt"
         ];
         deprecated-features = [ "broken-string-indentation" ]; # https://github.com/TASEmulators/BizHawk/blob/master/Dist/launch-scripts.nix
+        log-format = "multiline";
       };
       nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
     };
