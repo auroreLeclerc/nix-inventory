@@ -21,19 +21,6 @@
         "type": "github"
       }
     },
-    "darwinpkgs": {
-      "locked": {
-        "lastModified": 1798511335,
-        "narHash": "sha256-nJ/1pgY9FGJxfv/i6vBlwupz5fgCkBFKHEciomr1T7g=",
-        "rev": "932ad98504cf9f3a99eb737068769f8639afcdfa",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixpkgs/26.05-darwin/nixpkgs-darwin-26.05pre1020612.932ad98504cf/nixexprs.tar.zst?lastModified=1798511335&rev=932ad98504cf9f3a99eb737068769f8639afcdfa"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://channels.nixos.org/nixpkgs-26.05-darwin/nixexprs.tar.zst"
-      }
-    },
     "eglantine-src": {
       "flake": false,
       "locked": {
@@ -121,7 +108,7 @@
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
-          "darwinpkgs"
+          "nixpkgs"
         ]
       },
       "locked": {
@@ -255,7 +242,6 @@
     "root": {
       "inputs": {
         "catppuccin": "catppuccin",
-        "darwinpkgs": "darwinpkgs",
         "eglantine-src": "eglantine-src",
         "home-manager": "home-manager",
         "lichii-src": "lichii-src",
