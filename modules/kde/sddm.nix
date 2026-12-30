@@ -28,6 +28,7 @@
     };
   };
   catppuccin = {
+    cache.enable = true;
     sddm = {
       inherit (config.services.displayManager.sddm) enable;
       background = builtins.fetchurl {

@@ -21,7 +21,6 @@ in
     ./sops.nix
   ];
   config = {
-    catppuccin.cache.enable = true;
     time.timeZone = "Europe/Paris";
     nix = {
       package = pkgs.lixPackageSets.latest.lix;
